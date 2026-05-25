@@ -1,0 +1,594 @@
+"use client"
+
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { 
+  Star, 
+  Sparkles, 
+  Award,
+  Users,
+  Heart,
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight,
+  Quote,
+  TrendingUp,
+  ChevronDown
+} from 'lucide-react';
+import { cn } from "@/lib/utils";
+
+interface TestimonialType {
+  name: string;
+  role: string;
+  content: string;
+  rating: number;
+  image: string;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+// Navbar
+function Navbar() {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const openWhatsApp = () => {
+    const phone = "919400309291";
+    const message = encodeURIComponent("Hi, I want to order from Vareeth & Co");
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#2C1810]/95 backdrop-blur-sm border-b border-[#D4AF37]/20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          <div className="flex items-center gap-3">
+            <img 
+              src="/images/logo.png" 
+              alt="Vareeth & Co. Logo" 
+              className="h-14 w-14 object-contain"
+            />
+            <span className="text-xl font-bold text-white">Vareeth & Co.</span>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-8">
+            <button onClick={() => scrollToSection('hero')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Home</button>
+            <button onClick={() => scrollToSection('about')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">About</button>
+            <button onClick={() => scrollToSection('testimonials')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Testimonials</button>
+            <button onClick={() => scrollToSection('contact')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Contact</button>
+          </div>
+          
+          <Button onClick={openWhatsApp} className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
+            Shop Now
+          </Button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// Hero Section
+function HeroSection() {
+  const openWhatsApp = () => {
+    const phone = "919400309291";
+    const message = encodeURIComponent("Hi, I want to order from Vareeth & Co");
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+  };
+
+  const scrollToContact = () => {
+    const element = document.getElementById('contact');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#2C1810] via-[#4A3428] to-[#2C1810]">
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-[#D4AF37] blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-[#8B6F47] blur-3xl" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center lg:text-left"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 bg-[#D4AF37]/20 backdrop-blur-sm border border-[#D4AF37]/30 rounded-full px-4 py-2 mb-6"
+            >
+              <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+              <span className="text-[#D4AF37] text-sm font-medium">Premium Spice Collection</span>
+            </motion.div>
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight text-balance">
+              Legacy In 
+              <span className="block text-[#D4AF37]">Every Spoon</span>
+            </h1>
+
+            <p className="text-xl text-[#F5F1E8]/80 mb-8 max-w-2xl mx-auto lg:mx-0 text-pretty">
+              Sourced from our family mill in Angamaly, Kerala — authentic spices blended with generations of tradition, carefully curated to transform your home cooking into a gourmet experience.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <Button 
+                size="lg" 
+                onClick={openWhatsApp}
+                className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold text-lg px-8 py-6 h-auto shadow-lg hover:shadow-xl transition-all"
+              >
+                Shop Collection
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline"
+                onClick={scrollToContact}
+                className="border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 font-semibold text-lg px-8 py-6 h-auto"
+              >
+                Contact Us
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="relative"
+          >
+            <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tamanna-rumee-qkgxIZOhvWI-unsplash-IQAgbr9bDiLTxq90hNVgXyUKwGyAYM.jpg"
+                alt="Premium Spices"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/60 to-transparent" />
+            </div>
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="absolute -top-6 -right-6 bg-white rounded-full p-4 shadow-xl"
+            >
+              <img src="/images/logo.png" alt="Vareeth & Co." className="w-8 h-8 object-contain" />
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Proof Section
+function ProofSection() {
+  const stats = [
+    { icon: <Users className="w-6 h-6" />, value: "100%", label: "Pure and Natural" },
+    { icon: <Award className="w-6 h-6" />, value: "100+", label: "Premium Spices" },
+    { icon: <Star className="w-6 h-6" />, value: "4.9", label: "Average Rating" },
+    { icon: <Heart className="w-6 h-6" />, value: "98%", label: "Satisfaction Rate" }
+  ];
+
+  return (
+    <section id="about" className="py-20 bg-[#F5F1E8]">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="text-center"
+            >
+              <div className="w-16 h-16 mx-auto mb-4 bg-[#8B6F47]/10 rounded-full flex items-center justify-center text-[#8B6F47]">
+                {stat.icon}
+              </div>
+              <div className="text-4xl font-bold text-[#2C1810] mb-2">{stat.value}</div>
+              <div className="text-[#A89080]">{stat.label}</div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Testimonials Section
+function TestimonialsSection() {
+  const testimonials: TestimonialType[] = [
+    {
+      name: "Sarah Mitchell",
+      role: "Home Chef",
+      content: "These spices have completely transformed my cooking. The quality is unmatched, and my family can taste the difference in every meal.",
+      rating: 5,
+      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop"
+    },
+    {
+      name: "Michael Chen",
+      role: "Food Blogger",
+      content: "As someone who reviews food products professionally, I can confidently say Vareeth & Co. offers the finest spices I've ever used.",
+      rating: 5,
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
+    },
+    {
+      name: "Emma Rodriguez",
+      role: "Culinary Enthusiast",
+      content: "The subscription service is brilliant! I love discovering new spices each month and the recipes are absolutely delightful.",
+      rating: 5,
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
+    }
+  ];
+
+  return (
+    <section id="testimonials" className="py-24 bg-[#2C1810] text-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-[#D4AF37]/20 rounded-full px-4 py-2 mb-4"
+          >
+            <Quote className="w-4 h-4 text-[#D4AF37]" />
+            <span className="text-[#D4AF37] font-medium">Testimonials</span>
+          </motion.div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
+            Loved by Food Enthusiasts
+          </h2>
+          <p className="text-xl text-[#F5F1E8]/70 max-w-2xl mx-auto">
+            Hear what our customers have to say about their experience
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {testimonials.map((testimonial, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <Card className="bg-[#4A3428] border-[#8B6F47]/20 h-full">
+                <CardContent className="p-6">
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]" />
+                    ))}
+                  </div>
+                  <p className="text-[#F5F1E8] mb-6 italic">&quot;{testimonial.content}&quot;</p>
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.name}
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-semibold text-white">{testimonial.name}</div>
+                      <div className="text-sm text-[#A89080]">{testimonial.role}</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// FAQ Section
+function FAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const faqs: FAQItem[] = [
+    {
+      question: "What makes your spices premium quality?",
+      answer: "Our spices are sourced directly from the finest farms worldwide, ensuring maximum freshness and flavor. Each batch is carefully tested and packaged to preserve its natural oils and aromas."
+    },
+    {
+      question: "How long do the spices stay fresh?",
+      answer: "When stored properly in a cool, dry place, our spices maintain their peak flavor for 12-18 months. We recommend using them within this timeframe for the best culinary experience."
+    },
+    {
+      question: "Can I customize my subscription?",
+      answer: "Absolutely! You can customize your subscription at any time, choosing specific spices, adjusting delivery frequency, or pausing your subscription when needed."
+    },
+    {
+      question: "Do you offer international shipping?",
+      answer: "Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by location, but we ensure your spices arrive fresh and in perfect condition."
+    },
+    {
+      question: "What if I'm not satisfied with my purchase?",
+      answer: "We offer a 100% satisfaction guarantee. If you're not completely happy with your purchase, contact us within 30 days for a full refund or replacement."
+    }
+  ];
+
+  return (
+    <section id="faq" className="py-24 bg-[#F5F1E8]">
+      <div className="container mx-auto px-4 max-w-4xl">
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-[#8B6F47]/10 rounded-full px-4 py-2 mb-4"
+          >
+            <TrendingUp className="w-4 h-4 text-[#8B6F47]" />
+            <span className="text-[#8B6F47] font-medium">FAQ</span>
+          </motion.div>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#2C1810] mb-4 text-balance">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-xl text-[#A89080]">
+            Everything you need to know about our premium spices
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+              viewport={{ once: true }}
+            >
+              <Card className="border-2 border-[#A89080]/20 overflow-hidden">
+                <button
+                  onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                  className="w-full p-6 text-left flex items-center justify-between hover:bg-[#8B6F47]/5 transition-colors"
+                >
+                  <span className="font-semibold text-lg text-[#2C1810]">{faq.question}</span>
+                  <ChevronDown 
+                    className={cn(
+                      "w-5 h-5 text-[#8B6F47] transition-transform",
+                      openIndex === index && "rotate-180"
+                    )}
+                  />
+                </button>
+                <AnimatePresence>
+                  {openIndex === index && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="px-6 pb-6 text-[#A89080]">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Contact Section
+function ContactSection() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  return (
+    <section id="contact" className="py-24 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl font-bold text-[#2C1810] mb-6">Get in Touch</h2>
+            <p className="text-[#A89080] mb-8">
+              Have questions? We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
+            </p>
+
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[#8B6F47]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-6 h-6 text-[#8B6F47]" />
+                </div>
+                <div>
+                  <div className="font-semibold text-[#2C1810] mb-1">Email</div>
+                  <div className="text-[#A89080]">vareethco@gmail.com</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[#8B6F47]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-6 h-6 text-[#8B6F47]" />
+                </div>
+                <div>
+                  <div className="font-semibold text-[#2C1810] mb-1">Phone</div>
+                  <div className="text-[#A89080]">+91 94003 09291</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[#8B6F47]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-6 h-6 text-[#8B6F47]" />
+                </div>
+                <div>
+                  <div className="font-semibold text-[#2C1810] mb-1">Address</div>
+                  <div className="text-[#A89080]">Avees flour mill, Opp. St. Joseph High School, Angamaly</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <Card className="border-2 border-[#A89080]/20">
+              <CardContent className="p-8">
+                {isSubmitted ? (
+                  <div className="text-center py-8">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                      <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-semibold text-[#2C1810] mb-2">Message Sent!</h3>
+                    <p className="text-[#A89080]">Thank you for reaching out. We&apos;ll get back to you soon.</p>
+                  </div>
+                ) : (
+                  <form 
+                    action="https://formspree.io/f/vareethco@gmail.com" 
+                    method="POST"
+                    onSubmit={() => {
+                      setIsSubmitting(true);
+                      setTimeout(() => {
+                        setIsSubmitted(true);
+                        setIsSubmitting(false);
+                      }, 1000);
+                    }}
+                    className="space-y-6"
+                  >
+                    <div>
+                      <label className="block text-sm font-medium text-[#2C1810] mb-2">
+                        Name
+                      </label>
+                      <Input
+                        name="name"
+                        required
+                        className="border-[#A89080]/30 focus:border-[#8B6F47]"
+                        placeholder="Your name"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-[#2C1810] mb-2">
+                        Email
+                      </label>
+                      <Input
+                        type="email"
+                        name="email"
+                        required
+                        className="border-[#A89080]/30 focus:border-[#8B6F47]"
+                        placeholder="your@email.com"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-[#2C1810] mb-2">
+                        Message
+                      </label>
+                      <Textarea
+                        name="message"
+                        required
+                        className="border-[#A89080]/30 focus:border-[#8B6F47] min-h-[120px]"
+                        placeholder="Tell us how we can help..."
+                      />
+                    </div>
+
+                    <Button 
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-[#8B6F47] hover:bg-[#8B6F47]/90 text-white font-semibold disabled:opacity-50"
+                    >
+                      {isSubmitting ? 'Sending...' : 'Send Message'}
+                    </Button>
+                  </form>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Footer Section
+function FooterSection() {
+  return (
+    <footer className="bg-[#2C1810] text-white py-12">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <img src="/images/logo.png" alt="Vareeth & Co." className="w-8 h-8 object-contain" />
+              <span className="text-2xl font-bold">Vareeth & Co.</span>
+            </div>
+            <p className="text-[#F5F1E8]/70">
+              Premium artisanal spices for the discerning home chef.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4 text-[#D4AF37]">Products</h3>
+            <ul className="space-y-2 text-[#F5F1E8]/70">
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Spice Collections</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Gift Sets</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Subscriptions</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4 text-[#D4AF37]">Company</h3>
+            <ul className="space-y-2 text-[#F5F1E8]/70">
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">About Us</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Our Story</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Careers</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4 text-[#D4AF37]">Support</h3>
+            <ul className="space-y-2 text-[#F5F1E8]/70">
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">FAQ</a></li>
+              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Shipping</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-[#8B6F47]/20 pt-8 text-center text-[#F5F1E8]/70">
+          <p>&copy; 2024 Vareeth & Co. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// Main Component
+export default function SpicePowderWebsite() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <HeroSection />
+      <ProofSection />
+      <TestimonialsSection />
+      <FAQSection />
+      <ContactSection />
+      <FooterSection />
+    </div>
+  );
+}
