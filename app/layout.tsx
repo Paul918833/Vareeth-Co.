@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   verification: {
   google: 'QmBEQBrmcrQAxilsYserimiBijCo06M3Cei2wMeFySI',
 },
+ openGraph: {
+  images: ['/og-image.png'],
+},
+twitter: {
+  images: ['/og-image.png'],
+},
+
   icons: {
     icon: [
       {
