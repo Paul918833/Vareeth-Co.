@@ -460,7 +460,7 @@ function ContactSection() {
                   </div>
                 ) : (
                   <form 
-                    action="https://formspree.io/f/vareethco@gmail.com" 
+                    action="https://formspree.io/f/xaqkppqa"
                     method="POST"
                     onSubmit={() => {
                       setIsSubmitting(true);
