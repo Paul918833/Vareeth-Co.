@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: 'v0 App',
   description: 'Created with v0',
   generator: 'v0.app',
+  verification: {
+  google: 'QmBEQBrmcrQAxilsYserimiBijCo06M3Cei2wMeFySI',
+},
   icons: {
     icon: [
       {
