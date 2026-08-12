@@ -3,7 +3,7 @@ import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const GST_RATE = 0.05; // confirm actual applicable rate for your HSN with your GST filer
+const GST_RATE = 0.08; // confirm actual applicable rate for your HSN with your GST filer
 
 export async function POST(request) {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature, customer, cart, subtotal, shipping, amount } = await request.json();
