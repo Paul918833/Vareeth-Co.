@@ -3,26 +3,91 @@ import { useState } from 'react';
 import Script from 'next/script';
 
 const products = [
-  { id: 'chilli', name: 'Chilli Powder', price: 180, image: '/products/chilli.jpg' },
-  { id: 'kashmiri-chilli', name: 'Kashmiri Chilli Powder', price: 200, image: '/products/kashmiri-chilli.jpg' },
-  { id: 'coriander', name: 'Coriander Powder', price: 150, image: '/products/coriander.jpg' },
-  { id: 'turmeric', name: 'Turmeric Powder', price: 160, image: '/products/turmeric.jpg' },
-  { id: 'garam-masala', name: 'Garam Masala', price: 220, image: '/products/garam-masala.jpg' },
+  {
+    id: 'chilli',
+    name: 'Chilli Powder',
+    image: '/products/chilli.jpg',
+    variants: [
+      { size: '100g', price: 79 },
+      { size: '250g', price: 179 },
+      { size: '500g', price: 339 },
+    ],
+  },
+  {
+    id: 'kashmiri-chilli',
+    name: 'Kashmiri Chilli Powder',
+    image: '/products/kashmiri-chilli.jpg',
+    variants: [
+      { size: '100g', price: 129 },
+      { size: '250g', price: 289 },
+      { size: '500g', price: 559 },
+    ],
+  },
+  {
+    id: 'coriander',
+    name: 'Coriander Powder',
+    image: '/products/coriander.jpg',
+    variants: [
+      { size: '100g', price: 69 },
+      { size: '250g', price: 149 },
+      { size: '500g', price: 269 },
+    ],
+  },
+  {
+    id: 'turmeric',
+    name: 'Turmeric Powder',
+    image: '/products/turmeric.jpg',
+    variants: [
+      { size: '100g', price: 79 },
+      { size: '250g', price: 159 },
+      { size: '500g', price: 299 },
+    ],
+  },
+  {
+    id: 'garam-masala',
+    name: 'Garam Masala',
+    image: '/products/garam-masala.jpg',
+    variants: [
+      { size: '100g', price: 139 },
+      { size: '250g', price: 309 },
+      { size: '500g', price: 609 },
+    ],
+  },
 ];
 
 const KERALA_SHIPPING = 0;
 const OTHER_STATE_SHIPPING = 50;
 
 export default function ShopPage() {
+  // cart keys are `${productId}__${size}` so each size is tracked separately
   const [cart, setCart] = useState({});
+  const [selectedSize, setSelectedSize] = useState(
+    Object.fromEntries(products.map((p) => [p.id, p.variants[0].size]))
+  );
   const [form, setForm] = useState({ name: '', phone: '', address: '', city: '', state: '', pincode: '' });
   const [placing, setPlacing] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
 
-  const addToCart = (id) => setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 }));
-  const removeFromCart = (id) => setCart((c) => ({ ...c, [id]: Math.max((c[id] || 0) - 1, 0) }));
+  const cartKey = (productId, size) => `${productId}__${size}`;
 
-  const cartItems = products.filter((p) => cart[p.id] > 0).map((p) => ({ ...p, qty: cart[p.id] }));
+  const addToCart = (productId, size) => {
+    const key = cartKey(productId, size);
+    setCart((c) => ({ ...c, [key]: (c[key] || 0) + 1 }));
+  };
+  const removeFromCart = (productId, size) => {
+    const key = cartKey(productId, size);
+    setCart((c) => ({ ...c, [key]: Math.max((c[key] || 0) - 1, 0) }));
+  };
+
+  const cartItems = Object.entries(cart)
+    .filter(([, qty]) => qty > 0)
+    .map(([key, qty]) => {
+      const [productId, size] = key.split('__');
+      const product = products.find((p) => p.id === productId);
+      const variant = product.variants.find((v) => v.size === size);
+      return { productId, name: product.name, size, price: variant.price, qty };
+    });
+
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   const isKerala = form.state.trim().toLowerCase() === 'kerala';
@@ -96,7 +161,7 @@ export default function ShopPage() {
     return (
       <div style={{ maxWidth: 600, margin: '4rem auto', textAlign: 'center', padding: '1rem' }}>
         <h1>Thank you!</h1>
-        <p>Your order has been placed. We'll reach out on {form.phone} to confirm delivery.</p>
+        <p>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery.</p>
         <button onClick={() => setOrderPlaced(false)} style={{ marginTop: '1rem', padding: '0.5rem 1.5rem' }}>
           Back to Shop
         </button>
@@ -112,23 +177,58 @@ export default function ShopPage() {
         <p style={{ color: '#666' }}>Premium Kerala spices, ground fresh from our family mill in Angamaly.</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
-          {products.map((p) => (
-            <div key={p.id} style={{ border: '1px solid #eee', borderRadius: 8, padding: '1rem' }}>
-              <img src={p.image} alt={p.name} style={{ width: '100%', borderRadius: 6, aspectRatio: '1', objectFit: 'cover' }} />
-              <h3 style={{ margin: '0.75rem 0 0.25rem' }}>{p.name}</h3>
-              <p style={{ margin: 0, fontWeight: 600 }}>₹{p.price}</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: '0.5rem' }}>
-                <button onClick={() => removeFromCart(p.id)} style={qtyBtn}>-</button>
-                <span>{cart[p.id] || 0}</span>
-                <button onClick={() => addToCart(p.id)} style={qtyBtn}>+</button>
+          {products.map((p) => {
+            const size = selectedSize[p.id];
+            const variant = p.variants.find((v) => v.size === size);
+            const key = cartKey(p.id, size);
+            const qty = cart[key] || 0;
+
+            return (
+              <div key={p.id} style={{ border: '1px solid #eee', borderRadius: 8, padding: '1rem' }}>
+                <img src={p.image} alt={p.name} style={{ width: '100%', borderRadius: 6, aspectRatio: '1', objectFit: 'cover' }} />
+                <h3 style={{ margin: '0.75rem 0 0.25rem' }}>{p.name}</h3>
+
+                <div style={{ display: 'flex', gap: 6, margin: '0.5rem 0' }}>
+                  {p.variants.map((v) => (
+                    <button
+                      key={v.size}
+                      onClick={() => setSelectedSize((prev) => ({ ...prev, [p.id]: v.size }))}
+                      style={{
+                        padding: '0.25rem 0.6rem',
+                        borderRadius: 999,
+                        border: v.size === size ? '2px solid #B33A1E' : '1px solid #ccc',
+                        background: v.size === size ? '#B33A1E' : '#fff',
+                        color: v.size === size ? '#fff' : '#333',
+                        fontSize: '0.85rem',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {v.size}
+                    </button>
+                  ))}
+                </div>
+
+                <p style={{ margin: 0, fontWeight: 600 }}>₹{variant.price}</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: '0.5rem' }}>
+                  <button onClick={() => removeFromCart(p.id, size)} style={qtyBtn}>-</button>
+                  <span>{qty}</span>
+                  <button onClick={() => addToCart(p.id, size)} style={qtyBtn}>+</button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {cartItems.length > 0 && (
           <div style={{ marginTop: '2.5rem', borderTop: '1px solid #ccc', paddingTop: '1.5rem' }}>
-            <h2>Delivery Details</h2>
+            <h2>Your Cart</h2>
+            {cartItems.map((item) => (
+              <p key={`${item.productId}__${item.size}`} style={{ margin: '0.25rem 0' }}>
+                {item.name} ({item.size}) × {item.qty} — ₹{item.price * item.qty}
+              </p>
+            ))}
+
+            <h2 style={{ marginTop: '1.5rem' }}>Delivery Details</h2>
             <input name="name" placeholder="Full Name" value={form.name} onChange={handleFormChange} style={inputStyle} />
             <input name="phone" placeholder="Phone Number" value={form.phone} onChange={handleFormChange} style={inputStyle} />
             <input name="address" placeholder="Address" value={form.address} onChange={handleFormChange} style={inputStyle} />
