@@ -17,32 +17,37 @@ export async function POST(request) {
     return NextResponse.json({ verified: false }, { status: 400 });
   }
 
-  const isKerala = customer.state.trim().toLowerCase() === 'kerala';
-  const gstAmount = (subtotal * GST_RATE) / (1 + GST_RATE);
-  const gstLine = isKerala
-    ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(gstAmount / 2).toFixed(2)}`
-    : `IGST: ₹${gstAmount.toFixed(2)}`;
+  // Signature is valid — payment is confirmed. Everything below is best-effort.
+  try {
+    const isKerala = customer.state.trim().toLowerCase() === 'kerala';
+    const gstAmount = (subtotal * GST_RATE) / (1 + GST_RATE);
+    const gstLine = isKerala
+      ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(gstAmount / 2).toFixed(2)}`
+      : `IGST: ₹${gstAmount.toFixed(2)}`;
+    const itemsHtml = cart.map((item) => `<li>${item.name} x ${item.qty} — ₹${item.price * item.qty}</li>`).join('');
 
-  const itemsHtml = cart.map((item) => `<li>${item.name} x ${item.qty} — ₹${item.price * item.qty}</li>`).join('');
-
-  await resend.emails.send({
-    from: 'orders@vareethco.com',
-    to: process.env.NOTIFY_EMAIL,
-    subject: `New Vareeth & Co. Order — ₹${amount}`,
-    html: `
-      <h2>New Order</h2>
-      <p><b>Name:</b> ${customer.name}</p>
-      <p><b>Phone:</b> ${customer.phone}</p>
-      <p><b>Address:</b> ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pincode}</p>
-      <p><b>Items:</b></p>
-      <ul>${itemsHtml}</ul>
-      <p><b>Subtotal:</b> ₹${subtotal}</p>
-      <p><b>Shipping:</b> ₹${shipping}</p>
-      <p><b>Tax (${isKerala ? 'Intra-state' : 'Inter-state'}):</b> ${gstLine}</p>
-      <p><b>Total Paid:</b> ₹${amount}</p>
-      <p><b>Payment ID:</b> ${razorpay_payment_id}</p>
-    `,
-  });
+    await resend.emails.send({
+      from: 'orders@vareethco.com',
+      to: process.env.NOTIFY_EMAIL,
+      subject: `New Vareeth & Co. Order — ₹${amount}`,
+      html: `
+        <h2>New Order</h2>
+        <p><b>Name:</b> ${customer.name}</p>
+        <p><b>Phone:</b> ${customer.phone}</p>
+        <p><b>Address:</b> ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pincode}</p>
+        <p><b>Items:</b></p>
+        <ul>${itemsHtml}</ul>
+        <p><b>Subtotal:</b> ₹${subtotal}</p>
+        <p><b>Shipping:</b> ₹${shipping}</p>
+        <p><b>Tax (${isKerala ? 'Intra-state' : 'Inter-state'}):</b> ${gstLine}</p>
+        <p><b>Total Paid:</b> ₹${amount}</p>
+        <p><b>Payment ID:</b> ${razorpay_payment_id}</p>
+      `,
+    });
+  } catch (emailError) {
+    // Log it, but don't fail the response — the customer already paid successfully.
+    console.error('Order confirmation email failed to send:', emailError);
+  }
 
   return NextResponse.json({ verified: true });
 }
