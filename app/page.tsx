@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -70,9 +71,11 @@ function Navbar() {
             <button onClick={() => scrollToSection('contact')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Contact</button>
           </div>
           
-          <Button onClick={openWhatsApp} className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
-            Shop Now
-          </Button>
+         <Link href="/shop">
+  <Button className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
+    Shop Now
+  </Button>
+</Link>
         </div>
       </div>
     </nav>
@@ -129,14 +132,15 @@ function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button 
-                size="lg" 
-                onClick={openWhatsApp}
-                className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold text-lg px-8 py-6 h-auto shadow-lg hover:shadow-xl transition-all"
-              >
-                Shop Collection
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <Link href="/shop">
+  <Button 
+    size="lg" 
+    className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold text-lg px-8 py-6 h-auto shadow-lg hover:shadow-xl transition-all"
+  >
+    Shop Collection
+    <ArrowRight className="ml-2 w-5 h-5" />
+  </Button>
+</Link>
               <Button 
                 size="lg" 
                 variant="outline"
