@@ -10,12 +10,14 @@ export async function POST(request) {
 
     const { amount } = await request.json();
 
-    const order = await razorpay.orders.create({
-      amount: amount,
-      currency: "INR",
-      receipt: `receipt_${Date.now()}`,
-    });
+const amountInPaise = Math.round(Number(amount) * 100);
 
+const order = await razorpay.orders.create({
+  amount: amountInPaise,
+  currency: "INR",
+  receipt: `receipt_${Date.now()}`,
+});
+    
     return NextResponse.json({ orderId: order.id, amount: order.amount });
   } catch (error) {
     console.error("Razorpay order creation failed:", error);
