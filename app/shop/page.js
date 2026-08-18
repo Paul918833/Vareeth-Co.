@@ -120,7 +120,7 @@ export default function ShopPage() {
       currency: 'INR',
       name: 'Vareeth & Co.',
       description: 'Premium Kerala Spices',
-      order_id: order.id,
+      order_id: order.orderId,
       handler: async function (response) {
         const verifyRes = await fetch('/api/verify-payment', {
           method: 'POST',
