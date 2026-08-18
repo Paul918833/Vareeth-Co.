@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import Razorpay from 'razorpay';
 import { Resend } from 'resend';
+import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -20,19 +21,13 @@ export async function POST(request) {
       amount,
     } = await request.json();
 
-    // 1. Check that all Razorpay values exist
-    if (
-      !razorpay_order_id ||
-      !razorpay_payment_id ||
-      !razorpay_signature
-    ) {
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
       return NextResponse.json(
         { verified: false, error: 'Missing payment information' },
         { status: 400 }
       );
     }
 
-    // 2. Verify Razorpay signature
     const expectedSignature = crypto
       .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
@@ -50,16 +45,12 @@ export async function POST(request) {
       );
     }
 
-    // 3. Connect to Razorpay using SERVER-SIDE credentials
     const razorpay = new Razorpay({
       key_id: process.env.RAZORPAY_KEY_ID,
       key_secret: process.env.RAZORPAY_KEY_SECRET,
     });
 
-    // 4. Fetch the actual order from Razorpay
     const razorpayOrder = await razorpay.orders.fetch(razorpay_order_id);
-
-    // 5. Check the order amount
     const expectedAmount = Math.round(Number(amount) * 100);
 
     if (razorpayOrder.amount !== expectedAmount) {
@@ -69,10 +60,8 @@ export async function POST(request) {
       );
     }
 
-    // 6. Fetch the actual payment from Razorpay
     const payment = await razorpay.payments.fetch(razorpay_payment_id);
 
-    // 7. Make sure the payment belongs to this order
     if (payment.order_id !== razorpay_order_id) {
       return NextResponse.json(
         { verified: false, error: 'Payment does not match order' },
@@ -80,7 +69,6 @@ export async function POST(request) {
       );
     }
 
-    // 8. Make sure Razorpay says payment is captured
     if (payment.status !== 'captured') {
       return NextResponse.json(
         { verified: false, error: `Payment status: ${payment.status}` },
@@ -88,26 +76,44 @@ export async function POST(request) {
       );
     }
 
-    // 9. Send order email
+    // Save the order to Supabase
     try {
-      const isKerala =
-        customer.state.trim().toLowerCase() === 'kerala';
+      const supabase = createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY
+      );
 
-      const gstAmount =
-        (subtotal * GST_RATE) / (1 + GST_RATE);
+      await supabase.from('orders').insert({
+        customer_name: customer.name,
+        customer_phone: customer.phone,
+        customer_address: customer.address,
+        customer_city: customer.city,
+        customer_state: customer.state,
+        customer_pincode: customer.pincode,
+        items: cart,
+        subtotal: subtotal,
+        shipping: shipping,
+        total_amount: amount,
+        razorpay_payment_id: razorpay_payment_id,
+        razorpay_order_id: razorpay_order_id,
+      });
+    } catch (dbError) {
+      console.error('Failed to save order to database:', dbError);
+    }
+
+    // Send order email
+    try {
+      const isKerala = customer.state.trim().toLowerCase() === 'kerala';
+      const gstAmount = (subtotal * GST_RATE) / (1 + GST_RATE);
 
       const gstLine = isKerala
-        ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(
-            gstAmount / 2
-          ).toFixed(2)}`
+        ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(gstAmount / 2).toFixed(2)}`
         : `IGST: ₹${gstAmount.toFixed(2)}`;
 
       const itemsHtml = cart
         .map(
           (item) =>
-            `<li>${item.name} (${item.size}) x ${item.qty} — ₹${
-              item.price * item.qty
-            }</li>`
+            `<li>${item.name} (${item.size}) x ${item.qty} — ₹${item.price * item.qty}</li>`
         )
         .join('');
 
@@ -117,55 +123,31 @@ export async function POST(request) {
         subject: `New Vareeth & Co. Order — ₹${amount}`,
         html: `
           <h2>New Order</h2>
-
           <p><b>Name:</b> ${customer.name}</p>
           <p><b>Phone:</b> ${customer.phone}</p>
-
-          <p>
-            <b>Address:</b>
-            ${customer.address},
-            ${customer.city},
-            ${customer.state} -
-            ${customer.pincode}
-          </p>
-
+          <p><b>Address:</b> ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pincode}</p>
           <p><b>Items:</b></p>
           <ul>${itemsHtml}</ul>
-
           <p><b>Subtotal:</b> ₹${subtotal}</p>
           <p><b>Shipping:</b> ₹${shipping}</p>
-
-          <p>
-            <b>Tax (${isKerala ? 'Intra-state' : 'Inter-state'}):</b>
-            ${gstLine}
-          </p>
-
+          <p><b>Tax (${isKerala ? 'Intra-state' : 'Inter-state'}):</b> ${gstLine}</p>
           <p><b>Total Paid:</b> ₹${amount}</p>
           <p><b>Payment ID:</b> ${razorpay_payment_id}</p>
           <p><b>Razorpay Order ID:</b> ${razorpay_order_id}</p>
         `,
       });
     } catch (emailError) {
-      console.error(
-        'Order confirmation email failed:',
-        emailError
-      );
+      console.error('Order confirmation email failed:', emailError);
     }
 
-    // 10. Payment successfully verified
     return NextResponse.json({
       verified: true,
       paymentId: razorpay_payment_id,
     });
-
   } catch (error) {
     console.error('Payment verification error:', error);
-
     return NextResponse.json(
-      {
-        verified: false,
-        error: 'Payment verification failed',
-      },
+      { verified: false, error: 'Payment verification failed' },
       { status: 500 }
     );
   }
