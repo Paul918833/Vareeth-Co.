@@ -158,10 +158,10 @@ export default function ShopPage() {
 
   if (orderPlaced) {
     return (
-      <div style={{ minHeight: '100vh', background: '#F5F1E8', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-        <div style={{ maxWidth: 500, textAlign: 'center', background: '#fff', padding: '3rem 2rem', borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-          <h1 style={{ color: '#2C1810', fontSize: '2rem', marginBottom: '1rem' }}>Thank you!</h1>
-          <p style={{ color: '#A89080' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery.</p>
+      <div style={{ minHeight: '100vh', background: '#2C1810', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+        <div style={{ maxWidth: 500, textAlign: 'center', background: '#4A3428', padding: '3rem 2rem', borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
+          <h1 style={{ color: '#D4AF37', fontSize: '2rem', marginBottom: '1rem' }}>Thank you!</h1>
+          <p style={{ color: '#F5F1E8' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery.</p>
           <button
             onClick={() => setOrderPlaced(false)}
             style={{ marginTop: '1.5rem', padding: '0.75rem 2rem', background: '#D4AF37', color: '#2C1810', border: 'none', borderRadius: 6, fontWeight: 600, cursor: 'pointer' }}
@@ -176,9 +176,9 @@ export default function ShopPage() {
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-      <div style={{ minHeight: '100vh', background: '#F5F1E8', paddingTop: '2rem', paddingBottom: '4rem' }}>
+      <div style={{ minHeight: '100vh', background: '#2C1810', paddingTop: '2rem', paddingBottom: '4rem' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '2rem 1rem' }}>
-          <h1 style={{ color: '#2C1810', fontSize: '2.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>Shop Vareeth & Co.</h1>
+          <h1 style={{ color: '#F5F1E8', fontSize: '2.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>Shop Vareeth & Co.</h1>
           <p style={{ color: '#A89080', marginBottom: '2rem' }}>Premium Kerala spices, ground fresh from our family mill in Angamaly.</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
@@ -189,9 +189,9 @@ export default function ShopPage() {
               const qty = cart[key] || 0;
 
               return (
-                <div key={p.id} style={{ background: '#fff', border: '1px solid rgba(168,144,128,0.2)', borderRadius: 10, padding: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                <div key={p.id} style={{ background: '#4A3428', border: '1px solid rgba(212,175,55,0.15)', borderRadius: 10, padding: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
                   <img src={p.image} alt={p.name} style={{ width: '100%', borderRadius: 8, aspectRatio: '1', objectFit: 'cover' }} />
-                  <h3 style={{ margin: '0.85rem 0 0.25rem', color: '#2C1810', fontSize: '1.1rem', fontWeight: 600 }}>{p.name}</h3>
+                  <h3 style={{ margin: '0.85rem 0 0.25rem', color: '#F5F1E8', fontSize: '1.1rem', fontWeight: 600 }}>{p.name}</h3>
 
                   <div style={{ display: 'flex', gap: 6, margin: '0.6rem 0' }}>
                     {p.variants.map((v) => (
@@ -201,9 +201,9 @@ export default function ShopPage() {
                         style={{
                           padding: '0.3rem 0.7rem',
                           borderRadius: 999,
-                          border: v.size === size ? '2px solid #D4AF37' : '1px solid rgba(168,144,128,0.4)',
-                          background: v.size === size ? '#D4AF37' : '#fff',
-                          color: v.size === size ? '#2C1810' : '#8B6F47',
+                          border: v.size === size ? '2px solid #D4AF37' : '1px solid rgba(168,144,128,0.5)',
+                          background: v.size === size ? '#D4AF37' : 'transparent',
+                          color: v.size === size ? '#2C1810' : '#A89080',
                           fontSize: '0.85rem',
                           fontWeight: v.size === size ? 600 : 400,
                           cursor: 'pointer',
@@ -214,10 +214,10 @@ export default function ShopPage() {
                     ))}
                   </div>
 
-                  <p style={{ margin: 0, fontWeight: 700, color: '#2C1810', fontSize: '1.15rem' }}>₹{variant.price}</p>
+                  <p style={{ margin: 0, fontWeight: 700, color: '#D4AF37', fontSize: '1.15rem' }}>₹{variant.price}</p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: '0.6rem' }}>
                     <button onClick={() => removeFromCart(p.id, size)} style={qtyBtn}>−</button>
-                    <span style={{ color: '#2C1810', fontWeight: 600, minWidth: 16, textAlign: 'center' }}>{qty}</span>
+                    <span style={{ color: '#F5F1E8', fontWeight: 600, minWidth: 16, textAlign: 'center' }}>{qty}</span>
                     <button onClick={() => addToCart(p.id, size)} style={qtyBtn}>+</button>
                   </div>
                 </div>
@@ -226,15 +226,15 @@ export default function ShopPage() {
           </div>
 
           {cartItems.length > 0 && (
-            <div style={{ marginTop: '3rem', background: '#fff', borderRadius: 12, padding: '2rem', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-              <h2 style={{ color: '#2C1810', fontSize: '1.4rem', marginBottom: '1rem' }}>Your Cart</h2>
+            <div style={{ marginTop: '3rem', background: '#4A3428', borderRadius: 12, padding: '2rem', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
+              <h2 style={{ color: '#F5F1E8', fontSize: '1.4rem', marginBottom: '1rem' }}>Your Cart</h2>
               {cartItems.map((item) => (
-                <p key={`${item.productId}__${item.size}`} style={{ margin: '0.35rem 0', color: '#4A3428' }}>
+                <p key={`${item.productId}__${item.size}`} style={{ margin: '0.35rem 0', color: '#A89080' }}>
                   {item.name} ({item.size}) × {item.qty} — ₹{item.price * item.qty}
                 </p>
               ))}
 
-              <h2 style={{ marginTop: '2rem', color: '#2C1810', fontSize: '1.4rem', marginBottom: '1rem' }}>Delivery Details</h2>
+              <h2 style={{ marginTop: '2rem', color: '#F5F1E8', fontSize: '1.4rem', marginBottom: '1rem' }}>Delivery Details</h2>
               <input name="name" placeholder="Full Name" value={form.name} onChange={handleFormChange} style={inputStyle} />
               <input name="phone" placeholder="Phone Number" value={form.phone} onChange={handleFormChange} style={inputStyle} />
               <input name="address" placeholder="Address" value={form.address} onChange={handleFormChange} style={inputStyle} />
@@ -242,12 +242,12 @@ export default function ShopPage() {
               <input name="state" placeholder="State" value={form.state} onChange={handleFormChange} style={inputStyle} />
               <input name="pincode" placeholder="Pincode" value={form.pincode} onChange={handleFormChange} style={inputStyle} />
 
-              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(168,144,128,0.2)' }}>
-                <p style={{ color: '#4A3428', margin: '0.25rem 0' }}>Subtotal: ₹{subtotal}</p>
-                <p style={{ color: '#4A3428', margin: '0.25rem 0' }}>
+              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(212,175,55,0.2)' }}>
+                <p style={{ color: '#A89080', margin: '0.25rem 0' }}>Subtotal: ₹{subtotal}</p>
+                <p style={{ color: '#A89080', margin: '0.25rem 0' }}>
                   Shipping: {shipping === 0 ? 'Free' : `₹${shipping}`} {form.state && (isKerala ? '(within Kerala)' : '(outside Kerala)')}
                 </p>
-                <h3 style={{ color: '#2C1810', fontSize: '1.3rem', marginTop: '0.5rem' }}>Total: ₹{grandTotal}</h3>
+                <h3 style={{ color: '#D4AF37', fontSize: '1.3rem', marginTop: '0.5rem' }}>Total: ₹{grandTotal}</h3>
               </div>
 
               <button
@@ -284,14 +284,16 @@ const inputStyle = {
   border: '1px solid rgba(168,144,128,0.4)',
   borderRadius: 6,
   fontSize: '0.95rem',
+  background: '#2C1810',
+  color: '#F5F1E8',
 };
 const qtyBtn = {
   width: 30,
   height: 30,
-  border: '1px solid rgba(168,144,128,0.4)',
+  border: '1px solid rgba(168,144,128,0.5)',
   borderRadius: 6,
-  background: '#fff',
-  color: '#8B6F47',
+  background: 'transparent',
+  color: '#D4AF37',
   cursor: 'pointer',
   fontSize: '1rem',
 };
