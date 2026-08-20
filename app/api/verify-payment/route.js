@@ -85,6 +85,7 @@ export async function POST(request) {
 
       await supabase.from('orders').insert({
         customer_name: customer.name,
+        customer_email: customer.email,
         customer_phone: customer.phone,
         customer_address: customer.address,
         customer_city: customer.city,
@@ -101,22 +102,20 @@ export async function POST(request) {
       console.error('Failed to save order to database:', dbError);
     }
 
-    // Send order email
+    const isKerala = customer.state.trim().toLowerCase() === 'kerala';
+    const gstAmount = (subtotal * GST_RATE) / (1 + GST_RATE);
+    const gstLine = isKerala
+      ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(gstAmount / 2).toFixed(2)}`
+      : `IGST: ₹${gstAmount.toFixed(2)}`;
+    const itemsHtml = cart
+      .map(
+        (item) =>
+          `<li>${item.name} (${item.size}) x ${item.qty} — ₹${item.price * item.qty}</li>`
+      )
+      .join('');
+
+    // Send order email to you
     try {
-      const isKerala = customer.state.trim().toLowerCase() === 'kerala';
-      const gstAmount = (subtotal * GST_RATE) / (1 + GST_RATE);
-
-      const gstLine = isKerala
-        ? `CGST: ₹${(gstAmount / 2).toFixed(2)} + SGST: ₹${(gstAmount / 2).toFixed(2)}`
-        : `IGST: ₹${gstAmount.toFixed(2)}`;
-
-      const itemsHtml = cart
-        .map(
-          (item) =>
-            `<li>${item.name} (${item.size}) x ${item.qty} — ₹${item.price * item.qty}</li>`
-        )
-        .join('');
-
       await resend.emails.send({
         from: 'orders@vareethco.com',
         to: process.env.NOTIFY_EMAIL,
@@ -124,6 +123,7 @@ export async function POST(request) {
         html: `
           <h2>New Order</h2>
           <p><b>Name:</b> ${customer.name}</p>
+          <p><b>Email:</b> ${customer.email}</p>
           <p><b>Phone:</b> ${customer.phone}</p>
           <p><b>Address:</b> ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pincode}</p>
           <p><b>Items:</b></p>
@@ -137,7 +137,32 @@ export async function POST(request) {
         `,
       });
     } catch (emailError) {
-      console.error('Order confirmation email failed:', emailError);
+      console.error('Order confirmation email to shop owner failed:', emailError);
+    }
+
+    // Send confirmation email to the customer
+    try {
+      await resend.emails.send({
+        from: 'orders@vareethco.com',
+        to: customer.email,
+        subject: `Thank you for your order, ${customer.name}!`,
+        html: `
+          <h2>Thank you for your order!</h2>
+          <p>Hi ${customer.name},</p>
+          <p>We've received your order and are getting it ready. Here's a summary:</p>
+          <p><b>Items:</b></p>
+          <ul>${itemsHtml}</ul>
+          <p><b>Subtotal:</b> ₹${subtotal}</p>
+          <p><b>Shipping:</b> ₹${shipping}</p>
+          <p><b>Total Paid:</b> ₹${amount}</p>
+          <p><b>Delivery Address:</b> ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pincode}</p>
+          <p>We'll reach out on ${customer.phone} to confirm delivery details.</p>
+          <p>Payment ID: ${razorpay_payment_id}</p>
+          <p>Thanks for shopping with Vareeth & Co.!</p>
+        `,
+      });
+    } catch (emailError) {
+      console.error('Order confirmation email to customer failed:', emailError);
     }
 
     return NextResponse.json({
