@@ -8,9 +8,9 @@ const products = [
     name: 'Chilli Powder',
     image: '/chili.PNG',
     variants: [
-      { size: '100g', price: 79 },
-      { size: '250g', price: 179 },
-      { size: '500g', price: 339 },
+      { size: '100g', price: 104, mrp: 111 },
+      { size: '250g', price: 210, mrp: 228 },
+      { size: '500g', price: 309, mrp: 338 },
     ],
   },
   {
@@ -18,9 +18,9 @@ const products = [
     name: 'Kashmiri Chilli Powder',
     image: '/kashmiri.PNG',
     variants: [
-      { size: '100g', price: 129 },
-      { size: '250g', price: 289 },
-      { size: '500g', price: 559 },
+      { size: '100g', price: 157, mrp: 169 },
+      { size: '250g', price: 339, mrp: 371 },
+      { size: '500g', price: 673, mrp: 743 },
     ],
   },
   {
@@ -28,9 +28,9 @@ const products = [
     name: 'Coriander Powder',
     image: '/coriander.PNG',
     variants: [
-      { size: '100g', price: 69 },
-      { size: '250g', price: 149 },
-      { size: '500g', price: 269 },
+      { size: '100g', price: 150, mrp: 167 },
+      { size: '250g', price: 175, mrp: 189 },
+      { size: '500g', price: 318, mrp: 348 },
     ],
   },
   {
@@ -38,9 +38,9 @@ const products = [
     name: 'Turmeric Powder',
     image: '/turmeric.JPG',
     variants: [
-      { size: '100g', price: 79 },
-      { size: '250g', price: 159 },
-      { size: '500g', price: 299 },
+      { size: '100g', price: 81, mrp: 84 },
+      { size: '250g', price: 156, mrp: 168 },
+      { size: '500g', price: 244, mrp: 266 },
     ],
   },
   {
@@ -48,9 +48,9 @@ const products = [
     name: 'Garam Masala',
     image: '/garam-masala.PNG',
     variants: [
-      { size: '100g', price: 139 },
-      { size: '250g', price: 309 },
-      { size: '500g', price: 609 },
+      { size: '100g', price: 144, mrp: 154 },
+      { size: '250g', price: 295, mrp: 322 },
+      { size: '500g', price: 572, mrp: 630 },
     ],
   },
 ];
@@ -187,6 +187,7 @@ export default function ShopPage() {
               const variant = p.variants.find((v) => v.size === size);
               const key = cartKey(p.id, size);
               const qty = cart[key] || 0;
+              const discountPct = Math.round(((variant.mrp - variant.price) / variant.mrp) * 100);
 
               return (
                 <div key={p.id} style={{ background: '#4A3428', border: '1px solid rgba(212,175,55,0.15)', borderRadius: 10, padding: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
@@ -214,7 +215,16 @@ export default function ShopPage() {
                     ))}
                   </div>
 
-                  <p style={{ margin: 0, fontWeight: 700, color: '#D4AF37', fontSize: '1.15rem' }}>₹{variant.price}</p>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
+                    <p style={{ margin: 0, fontWeight: 700, color: '#D4AF37', fontSize: '1.3rem' }}>₹{variant.price}</p>
+                    <span style={{ color: '#A89080', fontSize: '0.85rem' }}>
+                      M.R.P: <span style={{ textDecoration: 'line-through' }}>₹{variant.mrp}</span>
+                    </span>
+                    <span style={{ color: '#8FBF8F', fontSize: '0.85rem', fontWeight: 600 }}>
+                      ({discountPct}% off)
+                    </span>
+                  </div>
+
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: '0.6rem' }}>
                     <button onClick={() => removeFromCart(p.id, size)} style={qtyBtn}>−</button>
                     <span style={{ color: '#F5F1E8', fontWeight: 600, minWidth: 16, textAlign: 'center' }}>{qty}</span>
