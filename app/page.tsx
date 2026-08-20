@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -23,14 +23,6 @@ import {
 } from 'lucide-react';
 import { cn } from "@/lib/utils";
 
-interface TestimonialType {
-  name: string;
-  role: string;
-  content: string;
-  rating: number;
-  image: string;
-}
-
 interface FAQItem {
   question: string;
   answer: string;
@@ -43,12 +35,6 @@ function Navbar() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
-  const openWhatsApp = () => {
-    const phone = "919400309291";
-    const message = encodeURIComponent("Hi, I want to order from Vareeth & Co");
-    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
   };
 
   return (
@@ -67,7 +53,7 @@ function Navbar() {
           <div className="hidden md:flex items-center gap-8">
             <button onClick={() => scrollToSection('hero')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Home</button>
             <button onClick={() => scrollToSection('about')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">About</button>
-            <button onClick={() => scrollToSection('testimonials')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Testimonials</button>
+            <button onClick={() => scrollToSection('testimonials')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Reviews</button>
             <button onClick={() => scrollToSection('contact')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Contact</button>
           </div>
           
@@ -84,12 +70,6 @@ function Navbar() {
 
 // Hero Section
 function HeroSection() {
-  const openWhatsApp = () => {
-    const phone = "919400309291";
-    const message = encodeURIComponent("Hi, I want to order from Vareeth & Co");
-    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-  };
-
   const scrollToContact = () => {
     const element = document.getElementById('contact');
     if (element) {
@@ -215,31 +195,39 @@ function ProofSection() {
   );
 }
 
-// Testimonials Section
-function TestimonialsSection() {
-  const testimonials: TestimonialType[] = [
-    {
-      name: "Sarah Mitchell",
-      role: "Home Chef",
-      content: "These spices have completely transformed my cooking. The quality is unmatched, and my family can taste the difference in every meal.",
-      rating: 5,
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop"
-    },
-    {
-      name: "Michael Chen",
-      role: "Food Blogger",
-      content: "As someone who reviews food products professionally, I can confidently say Vareeth & Co. offers the finest spices I've ever used.",
-      rating: 5,
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
-    },
-    {
-      name: "Emma Rodriguez",
-      role: "Culinary Enthusiast",
-      content: "The subscription service is brilliant! I love discovering new spices each month and the recipes are absolutely delightful.",
-      rating: 5,
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
-    }
-  ];
+// Reviews Section
+function ReviewsSection() {
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState('');
+  const [rating, setRating] = useState(5);
+  const [reviewText, setReviewText] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/get-reviews')
+      .then((res) => res.json())
+      .then((data) => setReviews(data.reviews || []));
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !reviewText) return;
+    setSubmitting(true);
+
+    await fetch('/api/submit-review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_name: name, rating, review_text: reviewText }),
+    });
+
+    setSubmitting(false);
+    setSubmitted(true);
+    setName('');
+    setReviewText('');
+    setRating(5);
+  };
 
   return (
     <section id="testimonials" className="py-24 bg-[#2C1810] text-white">
@@ -252,48 +240,80 @@ function TestimonialsSection() {
             className="inline-flex items-center gap-2 bg-[#D4AF37]/20 rounded-full px-4 py-2 mb-4"
           >
             <Quote className="w-4 h-4 text-[#D4AF37]" />
-            <span className="text-[#D4AF37] font-medium">Testimonials</span>
+            <span className="text-[#D4AF37] font-medium">Reviews</span>
           </motion.div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
-            Loved by Food Enthusiasts
+            What Our Customers Say
           </h2>
           <p className="text-xl text-[#F5F1E8]/70 max-w-2xl mx-auto">
-            Hear what our customers have to say about their experience
+            Real reviews from real customers
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="bg-[#4A3428] border-[#8B6F47]/20 h-full">
+        {reviews.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
+            {reviews.map((review) => (
+              <Card key={review.id} className="bg-[#4A3428] border-[#8B6F47]/20 h-full">
                 <CardContent className="p-6">
                   <div className="flex gap-1 mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
+                    {[...Array(review.rating)].map((_, i) => (
                       <Star key={i} className="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]" />
                     ))}
                   </div>
-                  <p className="text-[#F5F1E8] mb-6 italic">&quot;{testimonial.content}&quot;</p>
-                  <div className="flex items-center gap-3">
-                    <img 
-                      src={testimonial.image} 
-                      alt={testimonial.name}
-                      className="w-12 h-12 rounded-full object-cover"
-                    />
-                    <div>
-                      <div className="font-semibold text-white">{testimonial.name}</div>
-                      <div className="text-sm text-[#A89080]">{testimonial.role}</div>
-                    </div>
-                  </div>
+                  <p className="text-[#F5F1E8] mb-6 italic">&quot;{review.review_text}&quot;</p>
+                  <div className="font-semibold text-white">{review.customer_name}</div>
                 </CardContent>
               </Card>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-[#F5F1E8]/60 mb-12">Be the first to leave a review!</p>
+        )}
+
+        <div className="max-w-md mx-auto text-center">
+          {!showForm && (
+            <Button onClick={() => setShowForm(true)} className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
+              Write a Review
+            </Button>
+          )}
+
+          {showForm && !submitted && (
+            <form onSubmit={handleSubmit} className="text-left space-y-4 mt-6">
+              <Input
+                placeholder="Your Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="bg-white text-[#2C1810]"
+              />
+              <div className="flex gap-2 justify-center">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setRating(n)}
+                    className="focus:outline-none"
+                  >
+                    <Star className={`w-7 h-7 ${n <= rating ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-[#8B6F47]'}`} />
+                  </button>
+                ))}
+              </div>
+              <Textarea
+                placeholder="Tell us about your experience..."
+                value={reviewText}
+                onChange={(e) => setReviewText(e.target.value)}
+                required
+                className="bg-white text-[#2C1810] min-h-[100px]"
+              />
+              <Button type="submit" disabled={submitting} className="w-full bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
+                {submitting ? 'Submitting...' : 'Submit Review'}
+              </Button>
+            </form>
+          )}
+
+          {submitted && (
+            <p className="text-[#D4AF37] mt-6">Thank you! Your review will appear once approved.</p>
+          )}
         </div>
       </div>
     </section>
@@ -589,7 +609,7 @@ export default function SpicePowderWebsite() {
       <Navbar />
       <HeroSection />
       <ProofSection />
-      <TestimonialsSection />
+      <ReviewsSection />
       <FAQSection />
       <ContactSection />
       <FooterSection />
