@@ -63,7 +63,7 @@ export default function ShopPage() {
   const [selectedSize, setSelectedSize] = useState(
     Object.fromEntries(products.map((p) => [p.id, p.variants[0].size]))
   );
-  const [form, setForm] = useState({ name: '', phone: '', address: '', city: '', state: '', pincode: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', city: '', state: '', pincode: '' });
   const [placing, setPlacing] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
 
@@ -96,7 +96,7 @@ export default function ShopPage() {
   const handleFormChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleCheckout = async () => {
-    if (!form.name || !form.phone || !form.address || !form.city || !form.state || !form.pincode) {
+    if (!form.name || !form.email || !form.phone || !form.address || !form.city || !form.state || !form.pincode) {
       alert('Please fill in all delivery details.');
       return;
     }
@@ -144,7 +144,7 @@ export default function ShopPage() {
         }
         setPlacing(false);
       },
-      prefill: { name: form.name, contact: form.phone },
+      prefill: { name: form.name, contact: form.phone, email: form.email },
       theme: { color: '#D4AF37' },
     };
 
@@ -161,7 +161,7 @@ export default function ShopPage() {
       <div style={{ minHeight: '100vh', background: '#2C1810', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
         <div style={{ maxWidth: 500, textAlign: 'center', background: '#4A3428', padding: '3rem 2rem', borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
           <h1 style={{ color: '#D4AF37', fontSize: '2rem', marginBottom: '1rem' }}>Thank you!</h1>
-          <p style={{ color: '#F5F1E8' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery.</p>
+          <p style={{ color: '#F5F1E8' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery, and a confirmation has been sent to {form.email}.</p>
           <button
             onClick={() => setOrderPlaced(false)}
             style={{ marginTop: '1.5rem', padding: '0.75rem 2rem', background: '#D4AF37', color: '#2C1810', border: 'none', borderRadius: 6, fontWeight: 600, cursor: 'pointer' }}
@@ -236,6 +236,7 @@ export default function ShopPage() {
 
               <h2 style={{ marginTop: '2rem', color: '#F5F1E8', fontSize: '1.4rem', marginBottom: '1rem' }}>Delivery Details</h2>
               <input name="name" placeholder="Full Name" value={form.name} onChange={handleFormChange} style={inputStyle} />
+              <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleFormChange} style={inputStyle} />
               <input name="phone" placeholder="Phone Number" value={form.phone} onChange={handleFormChange} style={inputStyle} />
               <input name="address" placeholder="Address" value={form.address} onChange={handleFormChange} style={inputStyle} />
               <input name="city" placeholder="City" value={form.city} onChange={handleFormChange} style={inputStyle} />
