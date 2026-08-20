@@ -108,7 +108,11 @@ function HeroSection() {
             </h1>
 
             <p className="text-xl text-[#F5F1E8]/80 mb-8 max-w-2xl mx-auto lg:mx-0 text-pretty">
-              Sourced from our family mill in Angamaly, Kerala — authentic spices blended with generations of tradition, carefully curated to transform your home cooking into a gourmet experience.
+              Authentic spices, freshly manufactured and packed after every order, with{' '}
+              <span className="text-[#D4AF37] font-semibold">
+                the manufacturing date matching your order date
+              </span>{' '}
+              for guaranteed freshness. Sealed in a premium, protective stand-up zip-lock pouch to preserve freshness, aroma, and flavour.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
