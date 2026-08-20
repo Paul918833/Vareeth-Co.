@@ -6,7 +6,7 @@ const products = [
   {
     id: 'chilli',
     name: 'Chilli Powder',
-    image: '/products/chilli.jpg',
+    image: '/products/chili.png',
     variants: [
       { size: '100g', price: 79 },
       { size: '250g', price: 179 },
@@ -16,7 +16,7 @@ const products = [
   {
     id: 'kashmiri-chilli',
     name: 'Kashmiri Chilli Powder',
-    image: '/products/kashmiri-chilli.jpg',
+    image: '/products/kashmiri-chilli.png',
     variants: [
       { size: '100g', price: 129 },
       { size: '250g', price: 289 },
@@ -26,7 +26,7 @@ const products = [
   {
     id: 'coriander',
     name: 'Coriander Powder',
-    image: '/products/coriander.jpg',
+    image: '/products/coriander.png',
     variants: [
       { size: '100g', price: 69 },
       { size: '250g', price: 149 },
@@ -36,7 +36,7 @@ const products = [
   {
     id: 'turmeric',
     name: 'Turmeric Powder',
-    image: '/products/turmeric.jpg',
+    image: '/products/turmeric.png',
     variants: [
       { size: '100g', price: 79 },
       { size: '250g', price: 159 },
@@ -46,7 +46,7 @@ const products = [
   {
     id: 'garam-masala',
     name: 'Garam Masala',
-    image: '/products/garam-masala.jpg',
+    image: '/products/garam-masala.png',
     variants: [
       { size: '100g', price: 139 },
       { size: '250g', price: 309 },
