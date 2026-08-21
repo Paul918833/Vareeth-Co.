@@ -52,7 +52,7 @@ function Navbar() {
           
           <div className="hidden md:flex items-center gap-8">
             <button onClick={() => scrollToSection('hero')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Home</button>
-            <button onClick={() => scrollToSection('about')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">About</button>
+            <Link href="/about" className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">About</Link>
             <button onClick={() => scrollToSection('testimonials')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Reviews</button>
             <button onClick={() => scrollToSection('contact')} className="text-[#F5F1E8]/80 hover:text-[#D4AF37] transition-colors">Contact</button>
           </div>
