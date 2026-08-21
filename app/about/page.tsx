@@ -91,7 +91,6 @@ export default function AboutPage() {
         );
       });
 
-      // Fade to black over the last few percent, right as the story concludes
       if (fadeOverlayRef.current) {
         gsap.set(fadeOverlayRef.current, { autoAlpha: 0 });
         tl.to(fadeOverlayRef.current, { autoAlpha: 1, duration: 6 }, 95);
@@ -208,7 +207,7 @@ export default function AboutPage() {
         </Scene>
 
         <Scene refEl={meRef} className="flex flex-col items-center justify-center text-center px-6 bg-gradient-to-b from-[#2C1810] to-[#D4AF37]/10">
-          <p className="text-xl md:text-2xl text-[#F5F1E8]/90 mb-3">Now, it is my turn.</p>
+          <p className="text-4xl md:text-6xl font-bold text-[#D4AF37] mb-4">Now, it is my turn.</p>
           <p className="text-lg md:text-xl text-[#A89080] max-w-xl">
             I am taking this family legacy into a new generation.
           </p>
@@ -265,7 +264,7 @@ function Scene({
     <div
       ref={refEl}
       className={`w-full min-h-screen z-10 md:flex ${className}`}
-      style={{ position: isMobileScene ? 'relative' : 'absolute', top: 0, left: 0 }}
+      style={{ position: isMobileScene ? 'relative' : 'absolute', top: 0, left: 0, right: 0 }}
     >
       {children}
     </div>
