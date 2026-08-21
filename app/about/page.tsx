@@ -4,10 +4,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
 
 export default function AboutPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
   const openingRef = useRef<HTMLDivElement>(null);
@@ -36,8 +38,12 @@ export default function AboutPage() {
       gsap.ticker.lagSmoothing(0);
     }
 
-    const scenes = [
-      { ref: openingRef, start: 0, end: 10 },
+    // Opening scene is visible immediately — no fade-in needed at page load
+    if (openingRef.current) {
+      gsap.set(openingRef.current, { autoAlpha: 1 });
+    }
+
+    const laterScenes = [
       { ref: vareethRef, start: 6, end: 22 },
       { ref: grandfatherRef, start: 18, end: 36 },
       { ref: millRef, start: 32, end: 48 },
@@ -59,7 +65,13 @@ export default function AboutPage() {
         },
       });
 
-      scenes.forEach(({ ref, start, end }) => {
+      // Opening: only fades OUT early (it's already visible), plus the scroll hint fades out fast
+      tl.to(openingRef.current, { autoAlpha: 0, y: -30, duration: 4 }, 2);
+      if (scrollHintRef.current) {
+        tl.to(scrollHintRef.current, { autoAlpha: 0, duration: 1.5 }, 0.5);
+      }
+
+      laterScenes.forEach(({ ref, start, end }) => {
         if (!ref.current) return;
         const fadeLen = Math.max((end - start) * 0.35, 2);
         gsap.set(ref.current, { autoAlpha: 0 });
@@ -70,9 +82,10 @@ export default function AboutPage() {
         );
       });
     } else {
-      scenes.forEach(({ ref }) => {
+      if (openingRef.current) gsap.set(openingRef.current, { autoAlpha: 1, position: 'relative' });
+      laterScenes.forEach(({ ref }) => {
         if (!ref.current) return;
-        gsap.set(ref.current, { autoAlpha: 1 });
+        gsap.set(ref.current, { autoAlpha: 1, position: 'relative' });
         gsap.fromTo(
           ref.current,
           { autoAlpha: 0, y: 40 },
@@ -120,7 +133,11 @@ export default function AboutPage() {
         <Scene refEl={openingRef} className="flex flex-col items-center justify-center text-center px-6">
           <p className="text-xl md:text-2xl text-[#A89080] tracking-wide mb-2">Some stories are inherited.</p>
           <p className="text-xl md:text-2xl text-[#D4AF37] tracking-wide mb-8">Ours was built.</p>
-          <img src="/images/logo.png" alt="Vareeth & Co." className="w-16 h-16 opacity-70" />
+          <img src="/images/logo.png" alt="Vareeth & Co." className="w-16 h-16 opacity-70 mb-16" />
+          <div ref={scrollHintRef} className="absolute bottom-10 flex flex-col items-center gap-2 animate-bounce">
+            <span className="text-xs uppercase tracking-widest text-[#A89080]">Scroll to begin</span>
+            <ChevronDown className="w-5 h-5 text-[#D4AF37]" />
+          </div>
         </Scene>
 
         <Scene refEl={vareethRef} className="flex flex-col items-center justify-center text-center px-6 bg-gradient-to-b from-[#2C1810] to-[#1a0f08]">
