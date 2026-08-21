@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -7,9 +8,11 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 
 export default function AboutPage() {
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
+  const fadeOverlayRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
   const openingRef = useRef<HTMLDivElement>(null);
@@ -38,7 +41,6 @@ export default function AboutPage() {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Opening scene is visible immediately — no fade-in needed at page load
     if (openingRef.current) {
       gsap.set(openingRef.current, { autoAlpha: 1 });
     }
@@ -55,6 +57,8 @@ export default function AboutPage() {
     ];
 
     if (!mobile && containerRef.current) {
+      let hasNavigated = false;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
@@ -62,10 +66,15 @@ export default function AboutPage() {
           end: '+=800%',
           scrub: 1,
           pin: true,
+          onLeave: () => {
+            if (!hasNavigated) {
+              hasNavigated = true;
+              setTimeout(() => router.push('/'), 400);
+            }
+          },
         },
       });
 
-      // Opening: only fades OUT early (it's already visible), plus the scroll hint fades out fast
       tl.to(openingRef.current, { autoAlpha: 0, y: -30, duration: 4 }, 2);
       if (scrollHintRef.current) {
         tl.to(scrollHintRef.current, { autoAlpha: 0, duration: 1.5 }, 0.5);
@@ -81,6 +90,12 @@ export default function AboutPage() {
           end - fadeLen
         );
       });
+
+      // Fade to black over the last few percent, right as the story concludes
+      if (fadeOverlayRef.current) {
+        gsap.set(fadeOverlayRef.current, { autoAlpha: 0 });
+        tl.to(fadeOverlayRef.current, { autoAlpha: 1, duration: 6 }, 95);
+      }
     } else {
       if (openingRef.current) gsap.set(openingRef.current, { autoAlpha: 1, position: 'relative' });
       laterScenes.forEach(({ ref }) => {
@@ -112,7 +127,7 @@ export default function AboutPage() {
       lenis?.destroy();
       if (moveHandler) window.removeEventListener('mousemove', moveHandler);
     };
-  }, []);
+  }, [router]);
 
   return (
     <div className="bg-[#1a0f08] text-[#F5F1E8] overflow-hidden relative">
@@ -122,6 +137,8 @@ export default function AboutPage() {
           className="fixed top-0 left-0 w-3 h-3 rounded-full bg-[#D4AF37] pointer-events-none z-[60] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
         />
       )}
+
+      <div ref={fadeOverlayRef} className="fixed inset-0 bg-[#1a0f08] z-[70] pointer-events-none" style={{ opacity: 0 }} />
 
       <div
         ref={containerRef}
@@ -205,13 +222,14 @@ export default function AboutPage() {
           </p>
           <p className="text-2xl md:text-3xl font-bold text-[#F5F1E8] mb-2">LEGACY IN EVERY SPOON.</p>
           <p className="text-lg text-[#A89080] mb-8">From our family to your kitchen.</p>
-          <Link
-            href="/shop"
-            data-cursor="hover"
-            className="inline-block bg-[#D4AF37] text-[#2C1810] font-semibold px-8 py-3 rounded-lg hover:bg-[#D4AF37]/90 transition-colors"
-          >
-            Explore Our Products →
-          </Link>
+          {isMobile && (
+            <Link
+              href="/shop"
+              className="inline-block bg-[#D4AF37] text-[#2C1810] font-semibold px-8 py-3 rounded-lg hover:bg-[#D4AF37]/90 transition-colors"
+            >
+              Explore Our Products →
+            </Link>
+          )}
         </Scene>
       </div>
 
