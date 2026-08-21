@@ -71,8 +71,7 @@ export default function AboutPage() {
         tl.fromTo(ref.current, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: fadeLen }, start);
 
         if (img) {
-          // Fade in, then slow continuous Ken Burns zoom/pan across the whole scene duration
-          tl.fromTo(img, { autoAlpha: 0, scale: 1.0 }, { autoAlpha: 1, duration: fadeLen * 0.8 }, start);
+          tl.fromTo(img, { autoAlpha: 0 }, { autoAlpha: 1, duration: fadeLen * 0.8 }, start);
           tl.to(img, { scale: 1.12, xPercent: -3, yPercent: -2, duration: sceneLen, ease: 'none' }, start);
         }
 
@@ -81,7 +80,7 @@ export default function AboutPage() {
     } else {
       scenes.forEach(({ ref }) => {
         if (!ref.current) return;
-        gsap.set(ref.current, { autoAlpha: 1, position: 'relative' });
+        gsap.set(ref.current, { autoAlpha: 1 });
         gsap.fromTo(
           ref.current,
           { autoAlpha: 0, y: 40 },
@@ -132,7 +131,11 @@ export default function AboutPage() {
         />
       )}
 
-      <div ref={containerRef} className="relative" style={{ height: isMobile ? 'auto' : '100vh' }}>
+      <div
+        ref={containerRef}
+        className="relative"
+        style={{ height: isMobile ? 'auto' : '100vh', overflow: 'hidden' }}
+      >
         <div className="grain-overlay" />
 
         <Scene refEl={openingRef} className="flex flex-col items-center justify-center text-center px-6">
@@ -216,8 +219,17 @@ function Scene({
   className: string;
   children: React.ReactNode;
 }) {
+  const [isMobileScene, setIsMobileScene] = useState(false);
+  useEffect(() => {
+    setIsMobileScene(window.innerWidth < 768);
+  }, []);
+
   return (
-    <div ref={refEl} className={`w-full min-h-screen relative z-10 md:flex ${className}`} style={{ position: 'relative' }}>
+    <div
+      ref={refEl}
+      className={`w-full min-h-screen z-10 md:flex ${className}`}
+      style={{ position: isMobileScene ? 'relative' : 'absolute', top: 0, left: 0 }}
+    >
       {children}
     </div>
   );
