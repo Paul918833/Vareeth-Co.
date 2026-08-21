@@ -573,7 +573,7 @@ function FooterSection() {
           <div>
             <h3 className="font-semibold mb-4 text-[#D4AF37]">Products</h3>
             <ul className="space-y-2 text-[#F5F1E8]/70">
-              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Spice Collections</a></li>
+              <li><Link href="/shop" className="hover:text-[#D4AF37] transition-colors">Spice Collections</Link></li>
               <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Gift Sets</a></li>
               <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Subscriptions</a></li>
             </ul>
@@ -582,8 +582,8 @@ function FooterSection() {
           <div>
             <h3 className="font-semibold mb-4 text-[#D4AF37]">Company</h3>
             <ul className="space-y-2 text-[#F5F1E8]/70">
-              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Our Story</a></li>
+              <li><Link href="/about" className="hover:text-[#D4AF37] transition-colors">About Us</Link></li>
+              <li><Link href="/about" className="hover:text-[#D4AF37] transition-colors">Our Story</Link></li>
               <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Careers</a></li>
             </ul>
           </div>
@@ -591,8 +591,8 @@ function FooterSection() {
           <div>
             <h3 className="font-semibold mb-4 text-[#D4AF37]">Support</h3>
             <ul className="space-y-2 text-[#F5F1E8]/70">
-              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Contact</a></li>
-              <li><a href="#" className="hover:text-[#D4AF37] transition-colors">FAQ</a></li>
+              <li><a href="#contact" className="hover:text-[#D4AF37] transition-colors">Contact</a></li>
+              <li><a href="#faq" className="hover:text-[#D4AF37] transition-colors">FAQ</a></li>
               <li><a href="#" className="hover:text-[#D4AF37] transition-colors">Shipping</a></li>
             </ul>
           </div>
