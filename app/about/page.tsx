@@ -146,6 +146,10 @@ export default function AboutPage() {
       >
         <div className="grain-overlay" />
 
+        <h1 className="sr-only">
+          About Vareeth &amp; Co. — Our Family&apos;s Spice-Making Legacy Since 1989
+        </h1>
+
         <Scene refEl={openingRef} className="flex flex-col items-center justify-center text-center px-6">
           <p className="text-xl md:text-2xl text-[#A89080] tracking-wide mb-2">Some stories are inherited.</p>
           <p className="text-xl md:text-2xl text-[#D4AF37] tracking-wide mb-8">Ours was built.</p>
