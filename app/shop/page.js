@@ -299,3 +299,43 @@ function ShopPageContent() {
                 }}
               >
                 {placing ? 'Processing...' : `Pay ₹${grandTotal}`}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#2C1810' }} />}>
+      <ShopPageContent />
+    </Suspense>
+  );
+}
+
+const inputStyle = {
+  display: 'block',
+  width: '100%',
+  margin: '0.5rem 0',
+  padding: '0.7rem',
+  minHeight: 44,
+  border: '1px solid rgba(168,144,128,0.4)',
+  borderRadius: 6,
+  fontSize: '0.95rem',
+  background: '#2C1810',
+  color: '#F5F1E8',
+  boxSizing: 'border-box',
+};
+const qtyBtn = {
+  width: 40,
+  height: 40,
+  border: '1px solid rgba(168,144,128,0.5)',
+  borderRadius: 6,
+  background: 'transparent',
+  color: '#D4AF37',
+  cursor: 'pointer',
+  fontSize: '1.1rem',
+};
