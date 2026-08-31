@@ -28,6 +28,44 @@ interface FAQItem {
   answer: string;
 }
 
+const homeProducts = [
+  {
+    id: 'chilli',
+    name: 'Chilli Powder',
+    image: '/chili.PNG',
+    description: 'Bold, fiery, and full of flavor — stone-ground from sun-dried red chillies.',
+    fromPrice: 104,
+  },
+  {
+    id: 'kashmiri-chilli',
+    name: 'Kashmiri Chilli Powder',
+    image: '/kashmiri.PNG',
+    description: 'Deep red color with a mild, smoky heat — perfect for vibrant color without overwhelming spice.',
+    fromPrice: 157,
+  },
+  {
+    id: 'coriander',
+    name: 'Coriander Powder',
+    image: '/coriander.PNG',
+    description: 'Warm, citrusy, and earthy — a kitchen staple ground fresh for maximum aroma.',
+    fromPrice: 150,
+  },
+  {
+    id: 'turmeric',
+    name: 'Turmeric Powder',
+    image: '/turmeric.JPG',
+    description: 'Rich golden turmeric with earthy depth, milled the traditional way.',
+    fromPrice: 81,
+  },
+  {
+    id: 'garam-masala',
+    name: 'Garam Masala',
+    image: '/garam-masala.PNG',
+    description: 'A fragrant blend of roasted whole spices, ground fresh in small batches.',
+    fromPrice: 144,
+  },
+];
+
 // Navbar
 function Navbar() {
   const scrollToSection = (sectionId: string) => {
@@ -158,6 +196,61 @@ function HeroSection() {
               <img src="/images/logo.png" alt="Vareeth & Co." className="w-8 h-8 object-contain" />
             </motion.div>
           </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Products Section
+function ProductsSection() {
+  return (
+    <section id="products" className="py-24 bg-[#2C1810]">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-[#D4AF37]/20 rounded-full px-4 py-2 mb-4"
+          >
+            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+            <span className="text-[#D4AF37] font-medium">Our Collection</span>
+          </motion.div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+            Our Spices
+          </h2>
+          <p className="text-xl text-[#F5F1E8]/70 max-w-2xl mx-auto">
+            Stone-ground, small-batch spices from our family mill in Angamaly, Kerala.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {homeProducts.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.08 }}
+              viewport={{ once: true }}
+            >
+              <Card className="bg-[#4A3428] border-[#8B6F47]/20 h-full overflow-hidden">
+                <img src={product.image} alt={product.name} className="w-full aspect-square object-cover" />
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold text-white mb-2">{product.name}</h3>
+                  <p className="text-[#A89080] text-sm mb-4">{product.description}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#D4AF37] font-bold text-lg">From ₹{product.fromPrice}</span>
+                    <Link href={`/shop?add=${product.id}`}>
+                      <Button className="bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#2C1810] font-semibold">
+                        Buy Now
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -612,6 +705,7 @@ export default function SpicePowderWebsite() {
     <div className="min-h-screen bg-white">
       <Navbar />
       <HeroSection />
+      <ProductsSection />
       <ProofSection />
       <ReviewsSection />
       <FAQSection />
