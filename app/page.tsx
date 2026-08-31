@@ -182,7 +182,7 @@ function HeroSection() {
           >
             <div className="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tamanna-rumee-qkgxIZOhvWI-unsplash-IQAgbr9bDiLTxq90hNVgXyUKwGyAYM.jpg"
+                src="/hero.png"
                 alt="Premium Spices"
                 className="w-full h-full object-cover"
               />
