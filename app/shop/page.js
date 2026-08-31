@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 
@@ -59,7 +59,7 @@ const products = [
 const KERALA_SHIPPING = 0;
 const OTHER_STATE_SHIPPING = 50;
 
-export default function ShopPage() {
+function ShopPageContent() {
   const searchParams = useSearchParams();
   const [cart, setCart] = useState({});
   const [selectedSize, setSelectedSize] = useState(
@@ -80,7 +80,6 @@ export default function ShopPage() {
     setCart((c) => ({ ...c, [key]: Math.max((c[key] || 0) - 1, 0) }));
   };
 
-  // Auto-add the product from a "Buy Now" link on the homepage (?add=chilli)
   useEffect(() => {
     const addId = searchParams.get('add');
     if (addId) {
@@ -300,35 +299,3 @@ export default function ShopPage() {
                 }}
               >
                 {placing ? 'Processing...' : `Pay ₹${grandTotal}`}
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    </>
-  );
-}
-
-const inputStyle = {
-  display: 'block',
-  width: '100%',
-  margin: '0.5rem 0',
-  padding: '0.7rem',
-  minHeight: 44,
-  border: '1px solid rgba(168,144,128,0.4)',
-  borderRadius: 6,
-  fontSize: '0.95rem',
-  background: '#2C1810',
-  color: '#F5F1E8',
-  boxSizing: 'border-box',
-};
-const qtyBtn = {
-  width: 40,
-  height: 40,
-  border: '1px solid rgba(168,144,128,0.5)',
-  borderRadius: 6,
-  background: 'transparent',
-  color: '#D4AF37',
-  cursor: 'pointer',
-  fontSize: '1.1rem',
-};
