@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 
 const products = [
@@ -59,6 +60,7 @@ const KERALA_SHIPPING = 0;
 const OTHER_STATE_SHIPPING = 50;
 
 export default function ShopPage() {
+  const searchParams = useSearchParams();
   const [cart, setCart] = useState({});
   const [selectedSize, setSelectedSize] = useState(
     Object.fromEntries(products.map((p) => [p.id, p.variants[0].size]))
@@ -77,6 +79,21 @@ export default function ShopPage() {
     const key = cartKey(productId, size);
     setCart((c) => ({ ...c, [key]: Math.max((c[key] || 0) - 1, 0) }));
   };
+
+  // Auto-add the product from a "Buy Now" link on the homepage (?add=chilli)
+  useEffect(() => {
+    const addId = searchParams.get('add');
+    if (addId) {
+      const product = products.find((p) => p.id === addId);
+      if (product) {
+        addToCart(product.id, product.variants[0].size);
+        setTimeout(() => {
+          document.getElementById('cart-section')?.scrollIntoView({ behavior: 'smooth' });
+        }, 200);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const cartItems = Object.entries(cart)
     .filter(([, qty]) => qty > 0)
@@ -237,7 +254,7 @@ export default function ShopPage() {
           </div>
 
           {cartItems.length > 0 && (
-            <div style={{ marginTop: '3rem', background: '#4A3428', borderRadius: 12, padding: 'clamp(1.25rem, 4vw, 2rem)', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
+            <div id="cart-section" style={{ marginTop: '3rem', background: '#4A3428', borderRadius: 12, padding: 'clamp(1.25rem, 4vw, 2rem)', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
               <h2 style={{ color: '#F5F1E8', fontSize: 'clamp(1.15rem, 3vw, 1.4rem)', marginBottom: '1rem' }}>Your Cart</h2>
               {cartItems.map((item) => (
                 <p key={`${item.productId}__${item.size}`} style={{ margin: '0.35rem 0', color: '#A89080', fontSize: 'clamp(0.85rem, 2vw, 0.95rem)' }}>
