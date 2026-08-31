@@ -141,7 +141,7 @@ function HeroSection() {
             </motion.div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight text-balance">
-              Legacy In 
+              Legacy In{' '}
               <span className="block text-[#D4AF37]">Every Spoon</span>
             </h1>
 
