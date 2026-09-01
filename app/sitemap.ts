@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { productPageData } from './shop/product-data'
 
 const baseUrl = 'https://vareethco.com'
 
@@ -24,5 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    ...productPageData.map((p) => ({
+      url: `${baseUrl}/shop/${p.id}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
   ]
 }
