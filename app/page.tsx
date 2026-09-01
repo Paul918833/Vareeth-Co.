@@ -85,7 +85,7 @@ function Navbar() {
               alt="Vareeth & Co. Logo" 
               className="h-14 w-14 object-contain"
             />
-            <span className="text-xl font-bold text-white">Vareeth & Co.</span>
+            <span className="text-xl font-bold text-white font-display">Vareeth & Co.</span>
           </div>
           
           <div className="hidden md:flex items-center gap-8">
@@ -656,7 +656,7 @@ function FooterSection() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img src="/images/logo.png" alt="Vareeth & Co." className="w-8 h-8 object-contain" />
-              <span className="text-2xl font-bold">Vareeth & Co.</span>
+              <span className="text-2xl font-bold font-display">Vareeth & Co.</span>
             </div>
             <p className="text-[#F5F1E8]/70">
               Premium artisanal spices for the discerning home chef.
