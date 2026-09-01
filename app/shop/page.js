@@ -2,6 +2,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Script from 'next/script';
+import Link from 'next/link';
 
 const products = [
   {
@@ -207,8 +208,12 @@ function ShopPageContent() {
 
               return (
                 <div key={p.id} style={{ background: '#4A3428', border: '1px solid rgba(212,175,55,0.15)', borderRadius: 10, padding: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <img src={p.image} alt={p.name} style={{ width: '100%', borderRadius: 8, aspectRatio: '1', objectFit: 'cover' }} />
-                  <h3 style={{ margin: '0.85rem 0 0.25rem', color: '#F5F1E8', fontSize: 'clamp(1rem, 2.5vw, 1.1rem)', fontWeight: 600 }}>{p.name}</h3>
+                  <Link href={`/shop/${p.id}`}>
+                    <img src={p.image} alt={p.name} style={{ width: '100%', borderRadius: 8, aspectRatio: '1', objectFit: 'cover' }} />
+                  </Link>
+                  <Link href={`/shop/${p.id}`} style={{ textDecoration: 'none' }}>
+                    <h3 style={{ margin: '0.85rem 0 0.25rem', color: '#F5F1E8', fontSize: 'clamp(1rem, 2.5vw, 1.1rem)', fontWeight: 600 }}>{p.name}</h3>
+                  </Link>
 
                   <div style={{ display: 'flex', gap: 6, margin: '0.6rem 0', flexWrap: 'wrap' }}>
                     {p.variants.map((v) => (
