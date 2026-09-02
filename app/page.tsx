@@ -85,7 +85,7 @@ function Navbar() {
               alt="Vareeth & Co. Logo" 
               className="h-14 w-14 object-contain"
             />
-            <span className="text-xl font-bold text-white font-display">Vareeth & Co.</span>
+            <span className="text-xl font-bold text-white">Vareeth & Co.</span>
           </div>
           
           <div className="hidden md:flex items-center gap-8">
@@ -141,7 +141,7 @@ function HeroSection() {
             </motion.div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight text-balance">
-              Legacy In{' '}
+              Legacy In 
               <span className="block text-[#D4AF37]">Every Spoon</span>
             </h1>
 
@@ -514,6 +514,33 @@ function FAQSection() {
 function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState(false);
+
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError(false);
+
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const res = await fetch('https://formspree.io/f/xaqkppqa', {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (res.ok) {
+        setIsSubmitted(true);
+      } else {
+        setError(true);
+      }
+    } catch (err) {
+      setError(true);
+    }
+
+    setIsSubmitting(false);
+  };
 
   return (
     <section id="contact" className="py-24 bg-white">
@@ -580,18 +607,7 @@ function ContactSection() {
                     <p className="text-[#A89080]">Thank you for reaching out. We&apos;ll get back to you soon.</p>
                   </div>
                 ) : (
-                  <form 
-                    action="https://formspree.io/f/xaqkppqa"
-                    method="POST"
-                    onSubmit={() => {
-                      setIsSubmitting(true);
-                      setTimeout(() => {
-                        setIsSubmitted(true);
-                        setIsSubmitting(false);
-                      }, 1000);
-                    }}
-                    className="space-y-6"
-                  >
+                  <form onSubmit={handleContactSubmit} className="space-y-6">
                     <div>
                       <label className="block text-sm font-medium text-[#2C1810] mb-2">
                         Name
@@ -629,6 +645,10 @@ function ContactSection() {
                       />
                     </div>
 
+                    {error && (
+                      <p className="text-red-600 text-sm">Something went wrong sending your message. Please try again or email us directly.</p>
+                    )}
+
                     <Button 
                       type="submit"
                       disabled={isSubmitting}
@@ -656,7 +676,7 @@ function FooterSection() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <img src="/images/logo.png" alt="Vareeth & Co." className="w-8 h-8 object-contain" />
-              <span className="text-2xl font-bold font-display">Vareeth & Co.</span>
+              <span className="text-2xl font-bold">Vareeth & Co.</span>
             </div>
             <p className="text-[#F5F1E8]/70">
               Premium artisanal spices for the discerning home chef.
