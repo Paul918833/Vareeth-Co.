@@ -59,11 +59,11 @@ const products = [
     id: 'puttu-powder',
     name: 'Steamed Puttu Powder',
     image: '/puttu-powder.jpg',
-    variants: [{ size: '500g', price: 150 }],
+    variants: [{ size: '500g', price: 80 }],
   },
   {
     id: 'spice-box',
-    name: 'Spice Box',
+    name: 'Spice Box Combo',
     image: '/spice-box_1.jpg',
     variants: [{ size: '5 × 250g', price: 1800 }],
   },
