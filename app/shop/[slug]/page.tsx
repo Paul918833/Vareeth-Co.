@@ -129,8 +129,13 @@ export default async function ProductPage({
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 {product.variants.map((v) => (
                   <div key={v.size} style={{ color: '#A89080', fontSize: '0.9rem' }}>
-                    <span style={{ color: '#F5F1E8' }}>{v.size}</span> — ₹{v.price}{' '}
-                    <span style={{ textDecoration: 'line-through' }}>₹{v.mrp}</span>
+                    <span style={{ color: '#F5F1E8' }}>{v.size}</span> — ₹{v.price}
+                    {v.mrp ? (
+                      <>
+                        {' '}
+                        <span style={{ textDecoration: 'line-through' }}>₹{v.mrp}</span>
+                      </>
+                    ) : null}
                   </div>
                 ))}
               </div>
