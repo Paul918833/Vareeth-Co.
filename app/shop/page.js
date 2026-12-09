@@ -55,6 +55,18 @@ const products = [
       { size: '500g', price: 572, mrp: 630 },
     ],
   },
+  {
+    id: 'puttu-powder',
+    name: 'Steamed Puttu Powder',
+    image: '/puttu-powder.jpg',
+    variants: [{ size: '500g', price: 150 }],
+  },
+  {
+    id: 'spice-box',
+    name: 'Spice Box',
+    image: '/spice-box_1.jpg',
+    variants: [{ size: '5 × 250g', price: 1800 }],
+  },
 ];
 
 const KERALA_SHIPPING = 0;
@@ -204,7 +216,7 @@ function ShopPageContent() {
               const variant = p.variants.find((v) => v.size === size);
               const key = cartKey(p.id, size);
               const qty = cart[key] || 0;
-              const discountPct = Math.round(((variant.mrp - variant.price) / variant.mrp) * 100);
+              const discountPct = variant.mrp ? Math.round(((variant.mrp - variant.price) / variant.mrp) * 100) : 0;
 
               return (
                 <div key={p.id} style={{ background: '#4A3428', border: '1px solid rgba(212,175,55,0.15)', borderRadius: 10, padding: '1rem', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
@@ -239,12 +251,16 @@ function ShopPageContent() {
 
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
                     <p style={{ margin: 0, fontWeight: 700, color: '#D4AF37', fontSize: 'clamp(1.1rem, 3vw, 1.3rem)' }}>₹{variant.price}</p>
-                    <span style={{ color: '#A89080', fontSize: '0.85rem' }}>
-                      M.R.P: <span style={{ textDecoration: 'line-through' }}>₹{variant.mrp}</span>
-                    </span>
-                    <span style={{ color: '#8FBF8F', fontSize: '0.85rem', fontWeight: 600 }}>
-                      ({discountPct}% off)
-                    </span>
+                    {variant.mrp ? (
+                      <>
+                        <span style={{ color: '#A89080', fontSize: '0.85rem' }}>
+                          M.R.P: <span style={{ textDecoration: 'line-through' }}>₹{variant.mrp}</span>
+                        </span>
+                        <span style={{ color: '#8FBF8F', fontSize: '0.85rem', fontWeight: 600 }}>
+                          ({discountPct}% off)
+                        </span>
+                      </>
+                    ) : null}
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: '0.6rem' }}>
