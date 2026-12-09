@@ -69,13 +69,13 @@ const homeProducts = [
     name: 'Steamed Puttu Powder',
     image: '/puttu-powder.jpg',
     description: 'Puttu powder for soft, fluffy steamed puttu — made at our family mill in Angamaly, Kerala.',
-    fromPrice: 150,
+    fromPrice: 80,
   },
   {
     id: 'spice-box',
-    name: 'Spice Box',
+    name: 'Spice Box Combo',
     image: '/spice-box_1.jpg',
-    description: 'Our five signature spices, 250g each, in a wooden box — ready to gift.',
+    description: 'Chilli Powder, Kashmiri Chilli, Coriander, Turmeric and Garam Masala — 250g each, all included.',
     fromPrice: 1800,
   },
 ];
