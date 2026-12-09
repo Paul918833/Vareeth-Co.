@@ -64,6 +64,20 @@ const homeProducts = [
     description: 'A fragrant blend of roasted whole spices, ground fresh in small batches.',
     fromPrice: 144,
   },
+  {
+    id: 'puttu-powder',
+    name: 'Steamed Puttu Powder',
+    image: '/puttu-powder.jpg',
+    description: 'Puttu powder for soft, fluffy steamed puttu — made at our family mill in Angamaly, Kerala.',
+    fromPrice: 150,
+  },
+  {
+    id: 'spice-box',
+    name: 'Spice Box',
+    image: '/spice-box_1.jpg',
+    description: 'Our five signature spices, 250g each, in a wooden box — ready to gift.',
+    fromPrice: 1800,
+  },
 ];
 
 // Navbar
