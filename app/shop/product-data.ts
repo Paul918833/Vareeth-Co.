@@ -177,7 +177,7 @@ export const productPageData: ProductPageData[] = [
       'Garam Masala - 250g',
     ],
     pairsWith: 'Everyday Kerala cooking, and as a gift for anyone who loves to cook.',
-    variants: [{ size: '5 × 250g', price: 1800 }],
+    variants: [{ size: '5 × 250g', price: 2000 }],
   },
 ];
 
