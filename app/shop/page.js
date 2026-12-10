@@ -65,7 +65,7 @@ const products = [
     id: 'spice-box',
     name: 'Spice Box Combo',
     image: '/spice-box_1.jpg',
-    variants: [{ size: '5 × 250g', price: 1800 }],
+    variants: [{ size: '5 × 250g', price: 2000 }],
   },
 ];
 
