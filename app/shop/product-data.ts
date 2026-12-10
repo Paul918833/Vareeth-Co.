@@ -38,9 +38,9 @@ export const productPageData: ProductPageData[] = [
     ],
     pairsWith: 'Kerala fish curry, chicken curry, sambar, and pickles.',
     variants: [
-      { size: '100g', price: 104, mrp: 111 },
-      { size: '250g', price: 210, mrp: 228 },
-      { size: '500g', price: 309, mrp: 338 },
+      { size: '100g', price: 111, mrp: 125 },
+      { size: '250g', price: 228, mrp: 255 },
+      { size: '500g', price: 359, mrp: 395 },
     ],
   },
   {
@@ -62,9 +62,9 @@ export const productPageData: ProductPageData[] = [
     ],
     pairsWith: 'Butter chicken, tandoori marinades, and curries where colour matters as much as heat.',
     variants: [
-      { size: '100g', price: 157, mrp: 169 },
-      { size: '250g', price: 339, mrp: 371 },
-      { size: '500g', price: 673, mrp: 743 },
+      { size: '100g', price: 205, mrp: 230 },
+      { size: '250g', price: 469, mrp: 520 },
+      { size: '500g', price: 910, mrp: 1005 },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const productPageData: ProductPageData[] = [
     pairsWith: 'Sambar, everyday vegetable curries, and masala bases.',
     variants: [
       { size: '100g', price: 150, mrp: 167 },
-      { size: '250g', price: 175, mrp: 189 },
-      { size: '500g', price: 318, mrp: 348 },
+      { size: '250g', price: 194, mrp: 215 },
+      { size: '500g', price: 359, mrp: 395 },
     ],
   },
   {
@@ -110,9 +110,9 @@ export const productPageData: ProductPageData[] = [
     ],
     pairsWith: 'Dals, rasam, vegetable curries, and rice dishes.',
     variants: [
-      { size: '100g', price: 81, mrp: 84 },
-      { size: '250g', price: 156, mrp: 168 },
-      { size: '500g', price: 244, mrp: 266 },
+      { size: '100g', price: 87, mrp: 100 },
+      { size: '250g', price: 175, mrp: 195 },
+      { size: '500g', price: 322, mrp: 355 },
     ],
   },
   {
@@ -134,9 +134,9 @@ export const productPageData: ProductPageData[] = [
     ],
     pairsWith: 'Kerala-style chicken curry, biryani, and any dish finished with a final tempering.',
     variants: [
-      { size: '100g', price: 144, mrp: 154 },
-      { size: '250g', price: 295, mrp: 322 },
-      { size: '500g', price: 572, mrp: 630 },
+      { size: '100g', price: 175, mrp: 195 },
+      { size: '250g', price: 396, mrp: 440 },
+      { size: '500g', price: 763, mrp: 840 },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const productPageData: ProductPageData[] = [
       '500g pack',
     ],
     pairsWith: 'Kadala curry, ripe banana, and fresh grated coconut.',
-    variants: [{ size: '500g', price: 80 }],
+    variants: [{ size: '500g', price: 102, mrp: 115 }],
   },
   {
     id: 'spice-box',
@@ -177,7 +177,7 @@ export const productPageData: ProductPageData[] = [
       'Garam Masala - 250g',
     ],
     pairsWith: 'Everyday Kerala cooking, and as a gift for anyone who loves to cook.',
-    variants: [{ size: '5 × 250g', price: 2000 }],
+    variants: [{ size: '5 × 250g', price: 2000, mrp: 2200 }],
   },
 ];
 
