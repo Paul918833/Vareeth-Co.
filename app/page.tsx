@@ -76,7 +76,7 @@ const homeProducts = [
     name: 'Spice Box Combo',
     image: '/spice-box_1.jpg',
     description: 'Chilli Powder, Kashmiri Chilli, Coriander, Turmeric and Garam Masala — 250g each, all included.',
-    fromPrice: 1800,
+    fromPrice: 2000,
   },
 ];
 
