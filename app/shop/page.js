@@ -69,8 +69,8 @@ const products = [
   },
 ];
 
-const KERALA_SHIPPING = 0;
-const OTHER_STATE_SHIPPING = 50;
+const SHIPPING_CHARGE = 50;
+const FREE_SHIPPING_MIN = 500;
 
 function ShopPageContent() {
   const searchParams = useSearchParams();
@@ -118,8 +118,7 @@ function ShopPageContent() {
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  const isKerala = form.state.trim().toLowerCase() === 'kerala';
-  const shipping = subtotal > 0 ? (isKerala ? KERALA_SHIPPING : OTHER_STATE_SHIPPING) : 0;
+  const shipping = subtotal > 0 && subtotal < FREE_SHIPPING_MIN ? SHIPPING_CHARGE : 0;
   const grandTotal = subtotal + shipping;
 
   const handleFormChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -296,7 +295,7 @@ function ShopPageContent() {
               <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(212,175,55,0.2)' }}>
                 <p style={{ color: '#A89080', margin: '0.25rem 0', fontSize: 'clamp(0.85rem, 2vw, 0.95rem)' }}>Subtotal: ₹{subtotal}</p>
                 <p style={{ color: '#A89080', margin: '0.25rem 0', fontSize: 'clamp(0.85rem, 2vw, 0.95rem)' }}>
-                  Shipping: {shipping === 0 ? 'Free' : `₹${shipping}`} {form.state && (isKerala ? '(within Kerala)' : '(outside Kerala)')}
+                  Shipping: {shipping === 0 ? 'Free' : `₹${shipping}`}{subtotal > 0 && subtotal < FREE_SHIPPING_MIN && ` (free on orders of ₹${FREE_SHIPPING_MIN}+)`}
                 </p>
                 <h3 style={{ color: '#D4AF37', fontSize: 'clamp(1.1rem, 3vw, 1.3rem)', marginTop: '0.5rem' }}>Total: ₹{grandTotal}</h3>
               </div>
