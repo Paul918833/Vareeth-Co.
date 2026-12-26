@@ -3,74 +3,10 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 import Link from 'next/link';
+import { productPageData } from './product-data';
+import { shippingFor, FREE_SHIPPING_MIN } from '../../lib/pricing';
 
-const products = [
-  {
-    id: 'chilli',
-    name: 'Chilli Powder',
-    image: '/chili.PNG',
-    variants: [
-      { size: '100g', price: 111, mrp: 125 },
-      { size: '250g', price: 228, mrp: 255 },
-      { size: '500g', price: 359, mrp: 395 },
-    ],
-  },
-  {
-    id: 'kashmiri-chilli',
-    name: 'Kashmiri Chilli Powder',
-    image: '/kashmiri.PNG',
-    variants: [
-      { size: '100g', price: 205, mrp: 230 },
-      { size: '250g', price: 469, mrp: 520 },
-      { size: '500g', price: 910, mrp: 1005 },
-    ],
-  },
-  {
-    id: 'coriander',
-    name: 'Coriander Powder',
-    image: '/coriander.PNG',
-    variants: [
-      { size: '100g', price: 150, mrp: 167 },
-      { size: '250g', price: 194, mrp: 215 },
-      { size: '500g', price: 359, mrp: 395 },
-    ],
-  },
-  {
-    id: 'turmeric',
-    name: 'Turmeric Powder',
-    image: '/turmeric.JPG',
-    variants: [
-      { size: '100g', price: 87, mrp: 100 },
-      { size: '250g', price: 175, mrp: 195 },
-      { size: '500g', price: 322, mrp: 355 },
-    ],
-  },
-  {
-    id: 'garam-masala',
-    name: 'Garam Masala',
-    image: '/garam-masala.PNG',
-    variants: [
-      { size: '100g', price: 175, mrp: 195 },
-      { size: '250g', price: 396, mrp: 440 },
-      { size: '500g', price: 763, mrp: 840 },
-    ],
-  },
-  {
-    id: 'puttu-powder',
-    name: 'Steamed Puttu Powder',
-    image: '/puttu-powder.jpg',
-    variants: [{ size: '500g', price: 102, mrp: 115 }],
-  },
-  {
-    id: 'spice-box',
-    name: 'Spice Box Combo',
-    image: '/spice-box_1.jpg',
-    variants: [{ size: '5 × 250g', price: 2000, mrp: 2200 }],
-  },
-];
-
-const SHIPPING_CHARGE = 50;
-const FREE_SHIPPING_MIN = 500;
+const products = productPageData;
 
 function ShopPageContent() {
   const searchParams = useSearchParams();
@@ -118,7 +54,7 @@ function ShopPageContent() {
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  const shipping = subtotal > 0 && subtotal < FREE_SHIPPING_MIN ? SHIPPING_CHARGE : 0;
+  const shipping = shippingFor(subtotal);
   const grandTotal = subtotal + shipping;
 
   const handleFormChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -134,12 +70,23 @@ function ShopPageContent() {
     }
     setPlacing(true);
 
-    const orderRes = await fetch('/api/create-order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: grandTotal }),
-    });
-    const order = await orderRes.json();
+    let order;
+    try {
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cart: cartItems.map(({ productId, size, qty }) => ({ productId, size, qty })),
+          customer: form,
+        }),
+      });
+      order = await orderRes.json();
+      if (!orderRes.ok || !window.Razorpay) throw new Error('Could not start checkout');
+    } catch {
+      alert('Could not start the payment. Please check your details and try again.');
+      setPlacing(false);
+      return;
+    }
 
     const options = {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -149,26 +96,22 @@ function ShopPageContent() {
       description: 'Premium Kerala Spices',
       order_id: order.orderId,
       handler: async function (response) {
-        const verifyRes = await fetch('/api/verify-payment', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            razorpay_order_id: response.razorpay_order_id,
-            razorpay_payment_id: response.razorpay_payment_id,
-            razorpay_signature: response.razorpay_signature,
-            customer: form,
-            cart: cartItems,
-            subtotal,
-            shipping,
-            amount: grandTotal,
-          }),
-        });
-        const result = await verifyRes.json();
-        if (result.verified) {
+        try {
+          const verifyRes = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            }),
+          });
+          const result = await verifyRes.json();
+          if (!result.verified) throw new Error(result.error);
           setOrderPlaced(true);
           setCart({});
-        } else {
-          alert('Payment verification failed. Please contact us at vareethco@gmail.com.');
+        } catch {
+          alert(`We could not confirm your order. If money was deducted, please do not pay again. Email vareethco@gmail.com with payment ID ${response.razorpay_payment_id}.`);
         }
         setPlacing(false);
       },
@@ -189,7 +132,7 @@ function ShopPageContent() {
       <div style={{ minHeight: '100vh', background: '#2C1810', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
         <div style={{ maxWidth: 500, width: '100%', textAlign: 'center', background: '#4A3428', padding: 'clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem)', borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
           <h1 style={{ color: '#D4AF37', fontSize: 'clamp(1.5rem, 4vw, 2rem)', marginBottom: '1rem' }}>Thank you!</h1>
-          <p style={{ color: '#F5F1E8', fontSize: 'clamp(0.9rem, 2vw, 1rem)' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery, and a confirmation has been sent to {form.email}.</p>
+          <p style={{ color: '#F5F1E8', fontSize: 'clamp(0.9rem, 2vw, 1rem)' }}>Your order has been placed. We&apos;ll reach out on {form.phone} to confirm delivery.</p>
           <button
             onClick={() => setOrderPlaced(false)}
             style={{ marginTop: '1.5rem', padding: '0.75rem 2rem', minHeight: 44, background: '#D4AF37', color: '#2C1810', border: 'none', borderRadius: 6, fontWeight: 600, cursor: 'pointer', fontSize: '1rem' }}
